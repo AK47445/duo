@@ -30,6 +30,23 @@ ANTHROPIC_API_KEY=your-key-here
 
 Get a key at https://console.anthropic.com, then restart `npm run dev`. `.env.local` is git-ignored, so the key is never committed. Each question costs a few cents.
 
+## Accounts and sync (optional Supabase)
+
+Without setup the app runs in demo mode and saves data in the browser. To turn on sign-in and sync:
+
+1. Create a free project at [supabase.com](https://supabase.com).
+2. In the project's SQL Editor, run [`supabase/schema.sql`](supabase/schema.sql). It creates one `workspaces` row per user, locked down with row-level security so users can only read their own.
+3. From Project Settings → API, add these to `.env.local` and restart the dev server:
+
+```
+NEXT_PUBLIC_SUPABASE_URL=https://your-project.supabase.co
+NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=your-publishable-key
+```
+
+Both values are meant to be public. Never put the `service_role` / secret key in a `NEXT_PUBLIC_` variable.
+
+On first sign-in, a new account takes the browser's current data; an existing account's data replaces the browser's. Signing out removes the data from that browser.
+
 ## Roadmap
 
 - [x] **Phase 1 — Foundation:** dashboard, navigation, branding, reusable components
@@ -39,6 +56,6 @@ Get a key at https://console.anthropic.com, then restart `npm run dev`. `.env.lo
 - [x] **AI consultant:** risk explanations, remediation advice, executive summaries
 - [x] **Compliance readiness:** NIST CSF 2.0, ISO 27001:2022 and SOC 2 mapped from the assessment (estimate, not an audit)
 - [x] **PDF reports:** printable board report (score, exposure, fixes, register, compliance) saved via the browser's Save as PDF
-- [ ] **Backend:** authentication, database (Supabase), saved assessments
+- [x] **Backend:** email sign-in and cloud sync of saved data (Supabase), with demo mode when not configured
 - [ ] **Deploy:** Vercel, documentation, public demo
 - [ ] **Sales demo:** guided walkthrough for a customer pitch

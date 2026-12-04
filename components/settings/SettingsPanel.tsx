@@ -8,6 +8,8 @@ import { ACTIVITY_KEY, REGISTER_KEY } from "@/lib/register";
 import { ASSESSMENT_KEY, HISTORY_KEY, PROFILE_KEY, readJson } from "@/lib/storage";
 import { useSavedData } from "@/lib/useSavedData";
 import { useConsultant } from "@/components/consultant/ConsultantProvider";
+import { useAuth } from "@/components/auth/AuthProvider";
+import Link from "next/link";
 import { team } from "@/lib/team";
 
 const numericFields: { key: NumericProfileKey; label: string; prefix?: string }[] = [
@@ -69,6 +71,7 @@ function readDataRows(): DataRow[] {
 export default function SettingsPanel() {
   const { loaded, profile, setProfile } = useSavedData();
   const consultant = useConsultant();
+  const auth = useAuth();
   const [draft, setDraft] = useState<CompanyProfile | null>(null);
   const [saved, setSaved] = useState(false);
   const [engine, setEngine] = useState<"claude" | "builtin" | "unknown" | null>(null);
@@ -160,6 +163,57 @@ export default function SettingsPanel() {
           </button>
         </p>
       )}
+
+      {/* Account */}
+      <div id="account" className="scroll-mt-6">
+        <Section title="Account" text="Sign in to keep your data in sync across browsers and computers.">
+          {!auth.configured ? (
+            <p className="text-sm text-muted">
+              Logins aren&apos;t connected yet, so the app is in demo mode.{" "}
+              <Link href="/login" className="text-ink underline-offset-2 hover:underline">
+                See setup steps
+              </Link>
+            </p>
+          ) : !auth.user ? (
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <p className="text-sm text-muted">Not signed in. Your data is saved in this browser only.</p>
+              <Link href="/login" className="rounded-md bg-ink px-4 py-2 text-sm font-medium text-paper hover:bg-ink-2">
+                Sign in
+              </Link>
+            </div>
+          ) : (
+            <>
+              <dl className="divide-y divide-line border-y border-line text-sm">
+                <Row label="Signed in as">
+                  <span className="text-ink">{auth.user.email}</span>
+                </Row>
+                <Row label="Sync">
+                  <span className="flex items-center gap-4">
+                    <span className={auth.status === "error" ? "text-accent" : "text-muted"}>
+                      {auth.status === "error"
+                        ? `Failed: ${auth.error}`
+                        : auth.status === "syncing"
+                          ? "Syncing…"
+                          : auth.lastSynced
+                            ? `Saved at ${auth.lastSynced.toLocaleTimeString([], { hour: "numeric", minute: "2-digit" })}`
+                            : "Connecting…"}
+                    </span>
+                    <button onClick={auth.syncNow} className="text-sm text-ink underline-offset-2 hover:underline">
+                      Sync now
+                    </button>
+                  </span>
+                </Row>
+              </dl>
+              <button onClick={auth.signOut} className="mt-4 text-sm text-muted hover:text-ink">
+                Sign out
+              </button>
+              <p className="mt-1 text-xs text-faint">
+                Signing out removes your data from this browser. It stays in your account.
+              </p>
+            </>
+          )}
+        </Section>
+      </div>
 
       {/* Company */}
       <Section title="Company" text="Used across the dashboard, the financial model, reports and the AI consultant.">
@@ -254,7 +308,7 @@ export default function SettingsPanel() {
       </Section>
 
       {/* Data */}
-      <Section title="Your data" text="Everything is stored in this browser only. Nothing is sent to a database.">
+      <Section title="Your data" text={auth.user ? "Saved in this browser and synced to your account, so it follows you to other browsers." : "Stored in this browser only. Sign in to save it to your account."}>
         <dl className="divide-y divide-line border-y border-line text-sm">
           {rows.map((r) => (
             <Row key={r.key} label={r.label}>
@@ -305,7 +359,7 @@ export default function SettingsPanel() {
           <div>
             <h2 className="section-title">Delete all data</h2>
             <p className="mt-1 text-sm text-muted">
-              Removes your assessment, history, register, profile and chat. The app goes back to the demo company.
+              Removes your assessment, history, register, profile and chat{auth.user ? ", here and in your account" : ""}. The app goes back to the demo company.
             </p>
           </div>
           <button

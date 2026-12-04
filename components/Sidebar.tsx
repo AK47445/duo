@@ -17,6 +17,7 @@ import {
   PanelLeftOpen,
 } from "lucide-react";
 import { navItems } from "@/lib/demo-data";
+import AccountChip from "@/components/auth/AccountChip";
 
 const icons = [
   LayoutDashboard,
@@ -64,6 +65,8 @@ export default function Sidebar() {
           );
         })}
       </nav>
+
+      <AccountChip collapsed={collapsed} />
 
       <button
         onClick={() => setCollapsed((c) => !c)}

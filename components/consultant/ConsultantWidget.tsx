@@ -19,7 +19,7 @@ export default function ConsultantWidget() {
     return () => window.removeEventListener("keydown", onKey);
   }, [open, setOpen]);
 
-  if (pathname.startsWith("/consultant")) return null;
+  if (pathname.startsWith("/consultant") || pathname.startsWith("/login")) return null;
 
   return (
     <div className="fixed right-5 bottom-5 z-40 flex flex-col items-end gap-3 print:hidden">
