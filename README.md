@@ -18,9 +18,13 @@ npm run dev
 
 Then open http://localhost:3000.
 
+## How to use page and guided tour
+
+**How to use** in the sidebar explains every page in plain English. The dashboard offers first-time visitors a one-minute spotlight tour (also from **Take the tour**, or `/dashboard?tour=1`). Tour stops are elements with a `data-tour` attribute; the steps live in `components/tour/GuidedTour.tsx`.
+
 ## Try it with example companies
 
-Settings → **Example companies** has three ready-made businesses (a dental group, a SaaS company and a credit union). Drag one onto the page or click **Load it**, and the dashboard switches to that company. The files live in [`public/examples/`](public/examples) and use the same format as **Export as JSON**, so you can also drop your own export anywhere on the Settings page.
+The landing page and Settings → **Example companies** have three ready-made businesses (a dental group, a SaaS company and a credit union). Drag one onto the page or click **Load it**, and the dashboard switches to that company. The files live in [`public/examples/`](public/examples) and use the same format as **Export as JSON**, so you can also drop your own export anywhere on the Settings page.
 
 ## Light and dark theme
 
@@ -36,7 +40,9 @@ For open-ended answers powered by Claude, create a file named `.env.local` in th
 ANTHROPIC_API_KEY=your-key-here
 ```
 
-Get a key at https://console.anthropic.com, then restart `npm run dev`. `.env.local` is git-ignored, so the key is never committed. Each question costs a few cents.
+Get a key at https://console.anthropic.com, then restart `npm run dev`. `.env.local` is git-ignored, so the key is never committed. On Vercel, add the same variable under Project Settings → Environment Variables.
+
+Because the live site is public, the route keeps costs down: it uses `claude-sonnet-5-5` with answers capped at 2,000 tokens, and each visitor gets 15 Claude answers every 10 minutes before it falls back to the built-in answers. Set `CONSULTANT_MODEL` to use a different model.
 
 ## Accounts and sync (optional Supabase)
 

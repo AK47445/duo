@@ -30,7 +30,13 @@ export const examples = [
  * Example company files: drag one onto the page, click "Load it", or download it.
  * Your own exported .json files can be dropped anywhere on the page too.
  */
-export default function ExampleCompanies({ onLoad }: { onLoad: (text: string, fileName: string) => void }) {
+export default function ExampleCompanies({
+  onLoad,
+  gridClassName = "sm:grid-cols-2 2xl:grid-cols-3",
+}: {
+  onLoad: (text: string, fileName: string) => void;
+  gridClassName?: string;
+}) {
   const [dragging, setDragging] = useState(false);
   const onLoadRef = useRef(onLoad);
   useEffect(() => {
@@ -90,7 +96,7 @@ export default function ExampleCompanies({ onLoad }: { onLoad: (text: string, fi
 
   return (
     <>
-      <div className="grid gap-3 sm:grid-cols-2 2xl:grid-cols-3">
+      <div className={`grid gap-3 ${gridClassName}`}>
         {examples.map((ex) => (
           <div
             key={ex.file}
@@ -129,7 +135,7 @@ export default function ExampleCompanies({ onLoad }: { onLoad: (text: string, fi
       </div>
       {dragging && (
         <div className="pointer-events-none fixed inset-3 z-[60] flex items-center justify-center rounded-2xl border-[3px] border-dashed border-accent bg-black/40 backdrop-blur-[2px]">
-          <span className="rounded-xl bg-surface px-6 py-4 font-medium text-ink shadow-xl">Drop it to load this company</span>
+          <span className="rounded-xl bg-surface px-6 py-4 font-medium text-ink shadow-xl">Drop it to open this company</span>
         </div>
       )}
     </>

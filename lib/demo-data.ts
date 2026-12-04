@@ -91,4 +91,5 @@ export const navItems = [
   { href: "/consultant", label: "AI Consultant" },
   { href: "/reports", label: "Reports" },
   { href: "/settings", label: "Settings" },
+  { href: "/guide", label: "How to use" },
 ] as const;

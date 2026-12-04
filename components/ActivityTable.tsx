@@ -11,7 +11,7 @@ export default function ActivityTable({ items }: { items: Activity[] }) {
   return (
     <div className="overflow-x-auto">
       <table className="w-full text-left text-sm">
-        <thead className="text-xs uppercase tracking-wide text-faint">
+        <thead className="text-[12.5px] font-medium text-faint">
           <tr>
             <th className="pb-3 font-medium">Date</th>
             <th className="pb-3 font-medium">Event</th>

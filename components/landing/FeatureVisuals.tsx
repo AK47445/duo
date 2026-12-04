@@ -4,6 +4,17 @@
 
 import { useEffect, useState } from "react";
 import { useInView } from "./useInView";
+import { demoAnswers, scoreAssessment } from "@/lib/assessment";
+import { defaultProfile, expectedLosses } from "@/lib/financial";
+
+// Same demo company, same engine as the live dashboard, so every number on the page agrees.
+const demo = scoreAssessment(demoAnswers);
+const demoLoss = expectedLosses(demoAnswers, defaultProfile);
+const domainLines = [...demo.domainScores]
+  .sort((a, b) => b.score - a.score)
+  .slice(0, 3)
+  .map((d) => `${d.name} ${d.score}`);
+const fmtK = (v: number) => (v >= 1_000_000 ? `$${(v / 1_000_000).toFixed(1)}M` : `$${Math.round(v / 1000)}K`);
 
 /** Counts from 0 to `to` once `start` is true. */
 function useCountUp(to: number, start: boolean, ms = 1400) {
@@ -27,7 +38,7 @@ const frame = "relative rounded-2xl border border-ink/10 bg-surface p-7 shadow-[
 
 export function ScoreVisual() {
   const [ref, inView] = useInView<HTMLDivElement>(0.4);
-  const score = useCountUp(72, inView);
+  const score = useCountUp(demo.score, inView);
   const r = 64;
   const c = 2 * Math.PI * r;
   return (
@@ -47,10 +58,10 @@ export function ScoreVisual() {
         />
       </svg>
       <div>
-        <p className="text-[11px] font-medium tracking-[0.08em] text-ink/45 uppercase">Security score</p>
+        <p className="text-[12.5px] font-medium text-ink/50">Security score</p>
         <p className="mt-1 font-display text-6xl leading-none font-bold tracking-[-0.04em] tabular-nums">{score}</p>
         <ul className="mt-4 space-y-1.5 text-sm text-ink/60">
-          {["Identity & access 81", "Devices 70", "Cloud & network 58"].map((t, i) => (
+          {domainLines.map((t, i) => (
             <li
               key={t}
               className={inView ? "animate-rise" : "opacity-0"}
@@ -82,7 +93,7 @@ export function HeatmapVisual() {
   const [ref, inView] = useInView<HTMLDivElement>(0.4);
   return (
     <div ref={ref} className={frame}>
-      <p className="text-[11px] font-medium tracking-[0.08em] text-ink/45 uppercase">Risk heatmap</p>
+      <p className="text-[12.5px] font-medium text-ink/50">Risk heatmap</p>
       <div className="mt-4 grid w-fit grid-cols-5 gap-1.5">
         {heat.map((row, ri) =>
           row.map((count, li) => {
@@ -111,21 +122,18 @@ export function HeatmapVisual() {
   );
 }
 
-const losses = [
-  { name: "Cloud misconfig", v: 193 },
-  { name: "Data leakage", v: 131 },
-  { name: "Ransomware", v: 98 },
-  { name: "Insider threats", v: 44 },
-  { name: "Phishing", v: 19 },
-];
+const losses = demoLoss.rows.map((r) => ({ name: r.threat, v: r.ale }));
+const maxLoss = Math.max(...losses.map((l) => l.v));
 
 export function LossVisual() {
   const [ref, inView] = useInView<HTMLDivElement>(0.4);
-  const total = useCountUp(485, inView, 1600);
+  const total = useCountUp(Math.round(demoLoss.total / 1000), inView, 1600);
   return (
     <div ref={ref} className={frame}>
-      <p className="text-[11px] font-medium tracking-[0.08em] text-ink/45 uppercase">Expected annual loss</p>
-      <p className="mt-1 font-display text-5xl font-bold tracking-[-0.04em] text-accent tabular-nums">${total}K</p>
+      <p className="text-[12.5px] font-medium text-ink/50">Expected annual loss</p>
+      <p className="mt-1 font-display text-5xl font-bold tracking-[-0.04em] text-accent tabular-nums">
+        {total >= 1000 ? `$${(total / 1000).toFixed(1)}M` : `$${total}K`}
+      </p>
       <ul className="mt-5 space-y-2.5">
         {losses.map((l, i) => (
           <li key={l.name} className="grid grid-cols-[7.5rem_1fr_3rem] items-center gap-3 text-sm">
@@ -133,10 +141,10 @@ export function LossVisual() {
             <span className="h-2 rounded-full bg-sunken">
               <span
                 className={`block h-2 origin-left rounded-full bg-ink ${inView ? "animate-grow" : "scale-x-0"}`}
-                style={{ width: `${(l.v / 193) * 100}%`, animationDelay: `${200 + i * 120}ms` }}
+                style={{ width: `${(l.v / maxLoss) * 100}%`, animationDelay: `${200 + i * 120}ms` }}
               />
             </span>
-            <span className="text-right text-xs text-ink/45 tabular-nums">${l.v}K</span>
+            <span className="text-right text-xs text-ink/45 tabular-nums">{fmtK(l.v)}</span>
           </li>
         ))}
       </ul>
@@ -165,7 +173,7 @@ export function ChatVisual() {
 
   return (
     <div ref={ref} className={`${frame} min-h-[268px]`}>
-      <p className="text-[11px] font-medium tracking-[0.08em] text-ink/45 uppercase">AI consultant</p>
+      <p className="text-[12.5px] font-medium text-ink/50">AI consultant</p>
       <div className="mt-4 space-y-2.5 text-sm">
         {chat.slice(0, shown).map((m, i) => (
           <p

@@ -24,6 +24,24 @@ const label: Record<SyncStatus, string> = {
 export default function AccountChip({ collapsed }: { collapsed: boolean }) {
   const { configured, user, status } = useAuth();
 
+  // Live site with accounts switched off: say where the data lives instead of offering a sign-in that can't work.
+  if (!configured && process.env.NODE_ENV !== "development") {
+    return (
+      <div
+        title={collapsed ? "Saved in this browser" : undefined}
+        className="mx-3 flex items-center gap-3 rounded-md border border-line px-2.5 py-2 text-[13px] text-ink-2"
+      >
+        <CloudOff className="h-4 w-4 shrink-0 text-faint" />
+        {!collapsed && (
+          <span className="leading-tight">
+            Saved in this browser
+            <span className="block text-[11px] text-faint">Accounts coming soon</span>
+          </span>
+        )}
+      </div>
+    );
+  }
+
   if (!user) {
     return (
       <Link

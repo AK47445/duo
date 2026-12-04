@@ -132,7 +132,9 @@ export default function ChatPanel({ compact = false }: { compact?: boolean }) {
             {mode === "claude"
               ? "Powered by Claude"
               : mode === "builtin"
-                ? "Built-in mode: add a Claude API key for open-ended answers"
+                ? process.env.NODE_ENV === "development"
+                  ? "Built-in mode: add a Claude API key for open-ended answers"
+                  : "Answers come from your own numbers"
                 : "Answers use your saved data in this browser"}
           </span>
           {messages.length > 0 && (

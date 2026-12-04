@@ -135,7 +135,7 @@ export default function ComplianceTracker() {
 
         <div className="mt-4 overflow-x-auto">
           <table className="w-full text-left text-sm">
-            <thead className="text-xs uppercase tracking-wide text-faint">
+            <thead className="text-[12.5px] font-medium text-faint">
               <tr>
                 <th className="pb-3 pr-3 font-medium">ID</th>
                 <th className="pb-3 pr-3 font-medium">Requirement</th>

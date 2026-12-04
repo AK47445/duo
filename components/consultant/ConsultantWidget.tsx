@@ -60,6 +60,7 @@ export default function ConsultantWidget() {
         </div>
       )}
       <button
+        data-tour="consultant"
         onClick={() => setOpen(!open)}
         className="relative flex h-14 w-14 items-center justify-center rounded-full bg-ink text-paper shadow-lg shadow-ink/20 transition hover:scale-105 hover:bg-ink/85"
         aria-label={open ? "Close AI consultant" : "Open AI consultant"}

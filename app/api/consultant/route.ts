@@ -8,6 +8,25 @@ const MAX_MESSAGES = 20;
 const MAX_CHARS = 4000;
 const MAX_CONTEXT_BYTES = 40_000;
 
+// Claude costs money per question, and this route is public. Keep it cheap and hard to abuse.
+const MODEL = process.env.CONSULTANT_MODEL || "claude-sonnet-5-5";
+const MAX_ANSWER_TOKENS = 2000;
+const LIMIT_PER_WINDOW = 15; // questions per visitor
+const WINDOW_MS = 10 * 60 * 1000; // every 10 minutes
+
+/** Simple per-visitor limit. Per server instance, which is enough to stop one person running up the bill. */
+const recent = new Map<string, number[]>();
+function overLimit(request: Request) {
+  const ip = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || request.headers.get("x-real-ip") || "local";
+  const now = Date.now();
+  const hits = (recent.get(ip) ?? []).filter((t) => now - t < WINDOW_MS);
+  if (hits.length >= LIMIT_PER_WINDOW) return true;
+  hits.push(now);
+  recent.set(ip, hits);
+  if (recent.size > 5000) recent.clear(); // don't grow forever
+  return false;
+}
+
 /** Claude is used only when credentials are configured; otherwise the built-in answers run. */
 function hasClaudeCredentials() {
   return Boolean(process.env.ANTHROPIC_API_KEY || process.env.ANTHROPIC_AUTH_TOKEN);
@@ -42,8 +61,8 @@ function claudeStream(messages: ChatMessage[], context: ConsultantContext) {
   return textStream(async (write) => {
     try {
       const stream = client.beta.messages.stream({
-        model: "claude-opus-5-5",
-        max_tokens: 16000,
+        model: MODEL,
+        max_tokens: MAX_ANSWER_TOKENS,
         // If Claude declines on a safety classifier, the API retries on a fallback model in the same call.
         betas: ["server-side-fallback-2026-07-01"],
         fallbacks: "default",
@@ -115,7 +134,8 @@ export async function POST(request: Request) {
     return new Response("Missing or oversized context", { status: 400 });
   }
 
-  const mode = hasClaudeCredentials() ? "claude" : "builtin";
+  // Over the limit: answer from the built-in engine instead of refusing, so the chat keeps working.
+  const mode = hasClaudeCredentials() && !overLimit(request) ? "claude" : "builtin";
   const stream =
     mode === "claude" ? claudeStream(messages, context) : builtInStream(messages[messages.length - 1].content, context);
 

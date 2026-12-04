@@ -29,9 +29,14 @@ const body = Instrument_Sans({
   subsets: ["latin"],
 });
 
+const description =
+  "See where a business is exposed to cyber attacks, what it could cost each year, and which fixes are worth the money. Built by Manvir Saini and Ayan Khan.";
+
 export const metadata: Metadata = {
   title: "RiskLens AI — Cyber Risk Management",
-  description: "Cybersecurity risk assessment dashboard by Manvir Saini and Ayan Khan (demo data).",
+  description,
+  openGraph: { title: "RiskLens AI", description, type: "website" },
+  twitter: { card: "summary_large_image", title: "RiskLens AI", description },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

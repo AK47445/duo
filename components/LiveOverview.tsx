@@ -62,6 +62,13 @@ export default function LiveOverview() {
             {compact.format(profile.annualRevenue)} revenue
           </p>
         </div>
+        <div className="flex flex-wrap items-center gap-2 text-xs">
+          <button
+            onClick={() => window.dispatchEvent(new Event("risklens:tour"))}
+            className="rounded-full border border-line px-3 py-1 text-muted hover:border-ink hover:text-ink"
+          >
+            Take the tour
+          </button>
         {usingDemo ? (
           <div className="flex flex-wrap items-center gap-2 text-xs">
             <Link
@@ -79,9 +86,10 @@ export default function LiveOverview() {
             <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" /> Live from your assessment
           </span>
         )}
+        </div>
       </header>
 
-      <section className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <section data-tour="kpis" className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <KpiCard
           label="Security score"
           value={`${result.score}/100`}
@@ -112,7 +120,7 @@ export default function LiveOverview() {
         />
       </section>
 
-      <section className="grid gap-4 xl:grid-cols-3">
+      <section data-tour="threats" className="grid gap-4 xl:grid-cols-3">
         <div className="card p-5 xl:col-span-2">
           <h2 className="section-title">Security score trend</h2>
           <p className="mb-4 text-xs text-faint">
@@ -131,7 +139,7 @@ export default function LiveOverview() {
         </div>
       </section>
 
-      <section className="card p-5">
+      <section data-tour="fixes" className="card p-5">
         <div className="flex flex-wrap items-end justify-between gap-2">
           <div>
             <h2 className="section-title">Best next fixes</h2>

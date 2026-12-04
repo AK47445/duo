@@ -11,7 +11,8 @@ import { useConsultant } from "@/components/consultant/ConsultantProvider";
 import { useAuth } from "@/components/auth/AuthProvider";
 import Link from "next/link";
 import { team } from "@/lib/team";
-import ExampleCompanies from "./ExampleCompanies";
+import ExampleCompanies, { examples } from "./ExampleCompanies";
+import { loadWorkspaceFile } from "@/lib/workspaceFile";
 
 const numericFields: { key: NumericProfileKey; label: string; prefix?: string }[] = [
   { key: "annualRevenue", label: "Annual revenue", prefix: "$" },
@@ -137,21 +138,14 @@ export default function SettingsPanel() {
   }
 
   function importText(text: string, fileName: string) {
-    try {
-      const parsed = JSON.parse(text) as { app?: string; example?: boolean; data?: Record<string, unknown> };
-      if (parsed.app !== "risklens-ai" || !parsed.data) throw new Error("not a RiskLens export");
-      const entries = Object.entries(parsed.data).filter(([k]) => EXPORT_KEYS.includes(k));
-      if (!entries.length) throw new Error("nothing to import");
-      if (!window.confirm(`Replace your current data with ${entries.length} items from ${fileName}?`)) return;
-      for (const [k, v] of entries) localStorage.setItem(k, JSON.stringify(v));
-      // An example company opens on the dashboard so you see it straight away.
-      // A full page load on purpose, so every page and provider re-reads the new data.
-      // eslint-disable-next-line @next/next/no-location-assign-relative-destination
-      if (parsed.example) window.location.href = "/dashboard";
-      else window.location.reload();
-    } catch (err) {
-      setNotice(`Import failed: ${(err as Error).message}.`);
-    }
+    const error = loadWorkspaceFile(text, fileName);
+    if (error === "") return; // cancelled
+    if (error) return setNotice(`Couldn't load it: ${error}.`);
+    const isExample = examples.some((e) => e.file === fileName);
+    // A full page load on purpose, so every page and provider re-reads the new data.
+    // eslint-disable-next-line @next/next/no-location-assign-relative-destination
+    if (isExample) window.location.href = "/dashboard";
+    else window.location.reload();
   }
 
   function deleteAll() {

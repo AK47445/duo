@@ -13,6 +13,7 @@ import {
   FileText,
   Settings,
   ShieldHalf,
+  BookOpen,
   PanelLeftClose,
   PanelLeftOpen,
   Menu,
@@ -31,6 +32,7 @@ const icons = [
   Bot,
   FileText,
   Settings,
+  BookOpen,
 ];
 
 function NavLinks({ pathname, collapsed }: { pathname: string; collapsed: boolean }) {
@@ -85,6 +87,7 @@ export default function Sidebar() {
       <header className="sticky top-0 z-40 flex h-14 items-center gap-2 border-b border-line bg-paper/90 px-4 backdrop-blur lg:hidden print:hidden">
         <button
           type="button"
+          data-tour="nav-mobile"
           onClick={() => setMenuOpen(true)}
           className="-ml-1.5 rounded-md p-1.5 text-ink hover:bg-sunken"
           aria-label="Open menu"
@@ -135,7 +138,7 @@ export default function Sidebar() {
         </Link>
 
         {!collapsed && <p className="eyebrow px-5 pt-6 pb-1">Workspace</p>}
-        <nav className="flex-1 space-y-0.5 overflow-y-auto px-3 py-2">
+        <nav data-tour="nav" className="flex-1 space-y-0.5 overflow-y-auto px-3 py-2">
           <NavLinks pathname={pathname} collapsed={collapsed} />
         </nav>
 

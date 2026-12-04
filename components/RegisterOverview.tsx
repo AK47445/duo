@@ -14,7 +14,7 @@ export default function RegisterOverview() {
 
   return (
     <>
-      <section className="card p-5">
+      <section data-tour="heatmap" className="card p-5">
         <div className="flex flex-wrap items-end justify-between gap-2">
           <div>
             <h2 className="section-title">Risk heatmap</h2>

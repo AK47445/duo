@@ -136,9 +136,63 @@ export default function RiskRegister() {
             </select>
           </div>
 
-          <div className="overflow-x-auto">
+          {/* Phones: one card per risk */}
+          <ul className="divide-y divide-line md:hidden">
+            {rows.map((r) => {
+              const level = riskLevel(r.likelihood, r.impact);
+              return (
+                <li key={r.id} className="py-3.5">
+                  <div className="flex items-start justify-between gap-3">
+                    <div className="min-w-0">
+                      <p className="text-ink">{r.title}</p>
+                      <p className="mt-0.5 text-xs text-faint">
+                        <span className="font-mono">{r.id}</span> · {r.threat}
+                        {r.source?.startsWith("assessment:") && " · from assessment"}
+                      </p>
+                    </div>
+                    <span className={`shrink-0 rounded-full px-2 py-0.5 text-xs ${levelBadge[level]}`}>{level}</span>
+                  </div>
+                  <div className="mt-2.5 flex flex-wrap items-center gap-x-3 gap-y-2 text-xs text-muted">
+                    <span className="tabular-nums">
+                      Likelihood {r.likelihood} × impact {r.impact}
+                    </span>
+                    <span>{r.owner || "No owner"}</span>
+                    <span className="ml-auto flex items-center">
+                      <select
+                        value={r.status}
+                        onChange={(e) => updateRisk(r.id, { status: e.target.value as RiskStatus })}
+                        className={`rounded-md border border-line bg-surface px-2 py-1 text-xs ${statusStyle[r.status]}`}
+                        aria-label={`Status of ${r.id}`}
+                      >
+                        {statuses.map((st) => (
+                          <option key={st} value={st}>
+                            {st}
+                          </option>
+                        ))}
+                      </select>
+                      <button onClick={() => setEditing(r)} className="p-2 text-faint hover:text-ink" aria-label={`Edit ${r.id}`}>
+                        <Pencil className="h-4 w-4" />
+                      </button>
+                      <button
+                        onClick={() => {
+                          if (confirm(`Delete ${r.id}: ${r.title}?`)) deleteRisk(r.id);
+                        }}
+                        className="p-2 text-faint hover:text-red-700"
+                        aria-label={`Delete ${r.id}`}
+                      >
+                        <Trash2 className="h-4 w-4" />
+                      </button>
+                    </span>
+                  </div>
+                </li>
+              );
+            })}
+            {rows.length === 0 && <li className="py-8 text-center text-sm text-faint">No risks match these filters.</li>}
+          </ul>
+
+          <div className="hidden overflow-x-auto md:block">
             <table className="w-full text-left text-sm">
-              <thead className="text-xs uppercase tracking-wide text-faint">
+              <thead className="text-[12.5px] font-medium text-faint">
                 <tr>
                   <th className="pb-3 pr-3 font-medium">ID</th>
                   <th className="pb-3 pr-3 font-medium">Risk</th>

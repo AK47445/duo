@@ -128,7 +128,7 @@ export default function FinancialCalculator() {
         <p className="mb-5 text-xs text-faint">Likelihood per year × cost per incident</p>
         <div className="overflow-x-auto">
           <table className="w-full text-left text-sm">
-            <thead className="text-xs uppercase tracking-wide text-faint">
+            <thead className="text-[12.5px] font-medium text-faint">
               <tr>
                 <th className="pb-3 font-medium">Threat</th>
                 <th className="pb-3 pr-4 text-right font-medium whitespace-nowrap">Exposure</th>
@@ -182,7 +182,7 @@ export default function FinancialCalculator() {
         ) : (
           <div className="mt-4 overflow-x-auto">
             <table className="w-full text-left text-sm">
-              <thead className="text-xs uppercase tracking-wide text-faint">
+              <thead className="text-[12.5px] font-medium text-faint">
                 <tr>
                   <th className="w-8 pb-3" />
                   <th className="pb-3 font-medium">Fix</th>
