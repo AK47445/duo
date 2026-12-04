@@ -2,8 +2,16 @@
 
 import { useEffect, useState } from "react";
 import { ArrowLeft, ArrowRight, RotateCcw, Sparkles, Check } from "lucide-react";
-import { domains, answerOptions, allQuestions, demoAnswers, type Answers, type Answer } from "@/lib/assessment";
-import { ASSESSMENT_KEY as STORAGE_KEY } from "@/lib/storage";
+import {
+  domains,
+  answerOptions,
+  allQuestions,
+  demoAnswers,
+  scoreAssessment,
+  type Answers,
+  type Answer,
+} from "@/lib/assessment";
+import { ASSESSMENT_KEY as STORAGE_KEY, recordScore } from "@/lib/storage";
 import AssessmentResults from "./AssessmentResults";
 
 export default function AssessmentWizard() {
@@ -28,7 +36,9 @@ export default function AssessmentWizard() {
   }, []);
 
   useEffect(() => {
-    if (loaded) localStorage.setItem(STORAGE_KEY, JSON.stringify({ answers, step }));
+    if (!loaded) return;
+    localStorage.setItem(STORAGE_KEY, JSON.stringify({ answers, step }));
+    recordScore(answers, scoreAssessment(answers).score);
   }, [answers, step, loaded]);
 
   const answeredCount = allQuestions.filter((q) => answers[q.id]).length;

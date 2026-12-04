@@ -1,18 +1,10 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import { Info, TrendingDown, DollarSign, AlertTriangle, PiggyBank } from "lucide-react";
-import { demoAnswers, type Answers } from "@/lib/assessment";
-import {
-  defaultProfile,
-  expectedLosses,
-  fixRois,
-  lossAfterFixes,
-  threatModels,
-  type CompanyProfile,
-} from "@/lib/financial";
-import { PROFILE_KEY, readJson, readSavedAnswers } from "@/lib/storage";
+import { expectedLosses, fixRois, lossAfterFixes, threatModels, type CompanyProfile } from "@/lib/financial";
+import { useSavedData } from "@/lib/useSavedData";
 import KpiCard from "@/components/KpiCard";
 
 const usd = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 });
@@ -37,27 +29,8 @@ const fields: { key: keyof CompanyProfile; label: string; prefix?: string; step:
 ];
 
 export default function FinancialCalculator() {
-  const [loaded, setLoaded] = useState(false);
-  const [answers, setAnswers] = useState<Answers>(demoAnswers);
-  const [usingDemo, setUsingDemo] = useState(true);
-  const [profile, setProfile] = useState<CompanyProfile>(defaultProfile);
+  const { loaded, answers, usingDemo, profile, setProfile } = useSavedData();
   const [selected, setSelected] = useState<string[] | null>(null); // null = default (top 5 worth doing)
-
-  useEffect(() => {
-    const saved = readSavedAnswers();
-    if (saved) {
-      // eslint-disable-next-line react-hooks/set-state-in-effect -- one-time restore from localStorage
-      setAnswers(saved);
-      setUsingDemo(false);
-    }
-    const p = readJson<CompanyProfile>(PROFILE_KEY);
-    if (p) setProfile({ ...defaultProfile, ...p });
-    setLoaded(true);
-  }, []);
-
-  useEffect(() => {
-    if (loaded) localStorage.setItem(PROFILE_KEY, JSON.stringify(profile));
-  }, [profile, loaded]);
 
   const losses = useMemo(() => expectedLosses(answers, profile), [answers, profile]);
   const rois = useMemo(() => fixRois(answers, profile), [answers, profile]);
