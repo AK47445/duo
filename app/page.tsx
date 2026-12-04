@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, Bot, Check, DollarSign, Gauge, Grid3x3, ShieldHalf } from "lucide-react";
 import { team } from "@/lib/team";
@@ -324,8 +325,28 @@ export default function Home() {
             {team.map((p, i) => (
               <Reveal key={p.name} delay={i * 150}>
               <article className="flex h-full flex-col rounded-2xl border border-ink/10 bg-surface p-8 transition-transform duration-300 hover:-translate-y-1">
-                <h3 className="font-display text-4xl leading-none font-extrabold tracking-[-0.03em]">{p.name}</h3>
-                <p className="mt-3 text-ink/55">{p.role}</p>
+                <div className="flex items-center gap-5">
+                  {p.photo ? (
+                    <Image
+                      src={p.photo}
+                      alt={`Headshot of ${p.name}`}
+                      placeholder="blur"
+                      sizes="80px"
+                      className="h-20 w-20 shrink-0 rounded-full object-cover object-[center_25%] ring-1 ring-ink/10"
+                    />
+                  ) : (
+                    <span
+                      aria-hidden
+                      className="flex h-20 w-20 shrink-0 items-center justify-center rounded-full bg-ink font-display text-2xl font-bold tracking-[-0.02em] text-paper"
+                    >
+                      {p.initials}
+                    </span>
+                  )}
+                  <div>
+                    <h3 className="font-display text-4xl leading-none font-extrabold tracking-[-0.03em]">{p.name}</h3>
+                    <p className="mt-3 text-ink/55">{p.role}</p>
+                  </div>
+                </div>
                 <p className="mt-6 leading-relaxed text-ink/75">{p.bio}</p>
                 <ul className="mt-6 flex flex-wrap gap-2">
                   {p.focus.map((f) => (
