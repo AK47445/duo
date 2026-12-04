@@ -4,6 +4,7 @@
 import { scoreAssessment, type Answers, type Threat } from "./assessment";
 import { expectedLosses, fixRois, threatModels, type CompanyProfile } from "./financial";
 import { riskLevel } from "./demo-data";
+import { assessCompliance } from "./compliance";
 import type { RegisterRisk } from "./register";
 
 export type ConsultantContext = {
@@ -19,6 +20,8 @@ export type ConsultantContext = {
   gaps: { control: string; answer: string; critical: boolean; fix: string; reduces: Threat[] }[];
   topFixes: { fix: string; yearlyCost: number; riskReduced: number; netBenefit: number }[];
   activeRisks: { id: string; title: string; threat: Threat; level: string; likelihood: number; impact: number; owner: string; status: string }[];
+  /** Readiness estimate over the requirements the assessment tests (not an audit). */
+  compliance: { framework: string; readinessPercent: number; met: number; partial: number; gaps: string[] }[];
 };
 
 export function buildContext(
@@ -75,6 +78,13 @@ export function buildContext(
         owner: x.owner,
         status: x.status,
       })),
+    compliance: assessCompliance(answers).map((f) => ({
+      framework: f.framework.short,
+      readinessPercent: f.readiness,
+      met: f.met,
+      partial: f.partial,
+      gaps: f.requirements.filter((r) => r.status === "Gap").map((r) => `${r.id} ${r.name}`),
+    })),
   };
 }
 
@@ -88,6 +98,7 @@ How to answer:
 - When recommending actions, prioritize by the snapshot's net benefit and criticality, and say why in one line each.
 - Keep answers under about 200 words unless the user asks for more detail (for example an executive summary).
 - The dollar figures come from an illustrative planning model, not a quote or a forecast. Mention that when someone asks you to rely on an exact figure.
+- Compliance figures are a readiness estimate over the subset of each framework the assessment tests. Never say the company is compliant or certified; say what's ready and what's missing.
 - If usingDemoAnswers is true, the numbers come from demo answers for a fictional company; suggest taking the assessment for real results when relevant.
 - Use simple Markdown only: **bold**, bullet lists starting with "- ", and numbered lists. No tables or headings.`;
 
@@ -117,6 +128,23 @@ export function builtInAnswer(question: string, c: ConsultantContext): string {
     ? "\n\n_These numbers come from demo answers. Take the Risk Assessment for your own results._"
     : "";
   const top = c.threats[0];
+
+  if (/complian|soc ?2|iso|27001|nist|audit|certif|framework/.test(q)) {
+    const named = c.compliance.filter((f) => q.includes(f.framework.toLowerCase().replace(/ .*/, "")));
+    const list = named.length ? named : c.compliance;
+    return [
+      list
+        .map(
+          (f) =>
+            `**${f.framework}:** ${f.readinessPercent}% ready (${f.met} met, ${f.partial} partial, ${f.gaps.length} gaps)${
+              f.gaps.length ? `. Gaps: ${f.gaps.slice(0, 3).join("; ")}${f.gaps.length > 3 ? "…" : ""}` : ""
+            }`
+        )
+        .join("\n\n"),
+      "This is a readiness estimate over the requirements the assessment tests, not an audit or certification. ISO 27001 and SOC 2 also need documented policies and an independent auditor.",
+      "The Compliance page shows the evidence and the fix for each requirement.",
+    ].join("\n\n") + demoNote;
+  }
 
   const threat = (Object.keys(threatWords) as Threat[]).find((t) => threatWords[t].some((w) => q.includes(w)));
   if (threat && !/summary|executive|board/.test(q)) {

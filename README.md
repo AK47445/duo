@@ -37,7 +37,8 @@ Get a key at https://console.anthropic.com, then restart `npm run dev`. `.env.lo
 - [x] **Financial risk analysis:** expected annual loss, mitigation cost, security ROI
 - [x] **Risk register:** add, edit and track risks; import assessment gaps
 - [x] **AI consultant:** risk explanations, remediation advice, executive summaries
-- [ ] **Compliance tracker** and **PDF reports**
+- [x] **Compliance readiness:** NIST CSF 2.0, ISO 27001:2022 and SOC 2 mapped from the assessment (estimate, not an audit)
+- [ ] **PDF reports**
 - [ ] **Backend:** authentication, database (Supabase), saved assessments
 - [ ] **Deploy:** Vercel, documentation, public demo
 - [ ] **Sales demo:** guided walkthrough for a customer pitch
