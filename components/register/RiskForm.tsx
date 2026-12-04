@@ -21,7 +21,7 @@ export const emptyDraft: RiskDraft = {
 };
 
 const input =
-  "mt-1.5 w-full rounded-lg border border-white/10 bg-white/[0.03] px-3 py-2 text-sm text-white outline-none focus:border-cyan-400";
+  "mt-1.5 w-full rounded-lg border border-line bg-paper px-3 py-2 text-sm text-ink outline-none focus:border-ink";
 
 export default function RiskForm({
   initial,
@@ -49,27 +49,27 @@ export default function RiskForm({
   const valid = d.title.trim().length > 0;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4" onClick={onClose}>
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-ink/40 p-4" onClick={onClose}>
       <form
         onClick={(e) => e.stopPropagation()}
         onSubmit={(e) => {
           e.preventDefault();
           if (valid) onSave({ ...d, title: d.title.trim(), owner: d.owner.trim() });
         }}
-        className="card max-h-[90vh] w-full max-w-lg overflow-y-auto bg-[#0d182d] p-6"
+        className="card max-h-[90vh] w-full max-w-lg overflow-y-auto bg-surface p-6"
         role="dialog"
         aria-modal="true"
         aria-label={heading}
       >
         <div className="flex items-center justify-between">
-          <h2 className="text-lg font-semibold text-white">{heading}</h2>
-          <button type="button" onClick={onClose} className="text-slate-500 hover:text-slate-300" aria-label="Close">
+          <h2 className="section-title text-xl">{heading}</h2>
+          <button type="button" onClick={onClose} className="text-faint hover:text-ink-2" aria-label="Close">
             <X className="h-5 w-5" />
           </button>
         </div>
 
         <div className="mt-5 space-y-4">
-          <label className="block text-sm text-slate-400">
+          <label className="block text-sm text-muted">
             Risk
             <input
               ref={titleRef}
@@ -81,27 +81,27 @@ export default function RiskForm({
           </label>
 
           <div className="grid grid-cols-2 gap-4">
-            <label className="block text-sm text-slate-400">
+            <label className="block text-sm text-muted">
               Threat
               <select value={d.threat} onChange={(e) => set("threat", e.target.value as RiskDraft["threat"])} className={input}>
                 {threats.map((t) => (
-                  <option key={t} value={t} className="bg-[#0d182d]">
+                  <option key={t} value={t} className="bg-surface">
                     {t}
                   </option>
                 ))}
               </select>
             </label>
-            <label className="block text-sm text-slate-400">
+            <label className="block text-sm text-muted">
               Status
               <select value={d.status} onChange={(e) => set("status", e.target.value as RiskDraft["status"])} className={input}>
                 {statuses.map((s) => (
-                  <option key={s} value={s} className="bg-[#0d182d]">
+                  <option key={s} value={s} className="bg-surface">
                     {s}
                   </option>
                 ))}
               </select>
             </label>
-            <label className="block text-sm text-slate-400">
+            <label className="block text-sm text-muted">
               Likelihood
               <select
                 value={d.likelihood}
@@ -109,17 +109,17 @@ export default function RiskForm({
                 className={input}
               >
                 {levels.map((l) => (
-                  <option key={l} value={l} className="bg-[#0d182d]">
+                  <option key={l} value={l} className="bg-surface">
                     {l} · {likelihoodLabel[l - 1]}
                   </option>
                 ))}
               </select>
             </label>
-            <label className="block text-sm text-slate-400">
+            <label className="block text-sm text-muted">
               Impact
               <select value={d.impact} onChange={(e) => set("impact", Number(e.target.value) as Level)} className={input}>
                 {levels.map((l) => (
-                  <option key={l} value={l} className="bg-[#0d182d]">
+                  <option key={l} value={l} className="bg-surface">
                     {l} · {impactLabel[l - 1]}
                   </option>
                 ))}
@@ -127,12 +127,12 @@ export default function RiskForm({
             </label>
           </div>
 
-          <p className="text-sm text-slate-400">
-            Risk score: <span className="font-medium text-white">{d.likelihood * d.impact}</span>{" "}
-            <span className="text-slate-500">({level})</span>
+          <p className="text-sm text-muted">
+            Risk score: <span className="font-medium text-ink">{d.likelihood * d.impact}</span>{" "}
+            <span className="text-faint">({level})</span>
           </p>
 
-          <label className="block text-sm text-slate-400">
+          <label className="block text-sm text-muted">
             Owner
             <input
               value={d.owner}
@@ -142,7 +142,7 @@ export default function RiskForm({
             />
           </label>
 
-          <label className="block text-sm text-slate-400">
+          <label className="block text-sm text-muted">
             Notes / treatment plan
             <textarea
               value={d.notes}
@@ -154,13 +154,13 @@ export default function RiskForm({
         </div>
 
         <div className="mt-6 flex justify-end gap-2">
-          <button type="button" onClick={onClose} className="rounded-lg px-4 py-2 text-sm text-slate-400 hover:text-slate-200">
+          <button type="button" onClick={onClose} className="rounded-lg px-4 py-2 text-sm text-muted hover:text-ink">
             Cancel
           </button>
           <button
             type="submit"
             disabled={!valid}
-            className="rounded-lg bg-cyan-500 px-4 py-2 text-sm font-medium text-slate-950 hover:bg-cyan-400 disabled:opacity-40"
+            className="rounded-lg bg-ink px-4 py-2 text-sm font-medium text-paper hover:bg-black disabled:opacity-40"
           >
             Save risk
           </button>

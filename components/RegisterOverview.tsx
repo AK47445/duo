@@ -17,10 +17,10 @@ export default function RegisterOverview() {
       <section className="card p-5">
         <div className="flex flex-wrap items-end justify-between gap-2">
           <div>
-            <h2 className="font-medium text-white">Risk heatmap</h2>
-            <p className="text-xs text-slate-500">{active.length} active risks from the risk register</p>
+            <h2 className="section-title">Risk heatmap</h2>
+            <p className="text-xs text-faint">{active.length} active risks from the risk register</p>
           </div>
-          <Link href="/register" className="flex items-center gap-1 text-sm text-cyan-300 hover:underline">
+          <Link href="/register" className="flex items-center gap-1 text-sm text-ink hover:underline">
             Manage risks <ArrowRight className="h-4 w-4" />
           </Link>
         </div>
@@ -30,7 +30,7 @@ export default function RegisterOverview() {
       </section>
 
       <section className="card p-5">
-        <h2 className="mb-4 font-medium text-white">Recent security activity</h2>
+        <h2 className="mb-4 section-title">Recent security activity</h2>
         <ActivityTable items={activity} />
       </section>
     </>

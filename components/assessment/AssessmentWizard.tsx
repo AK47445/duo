@@ -77,15 +77,15 @@ export default function AssessmentWizard() {
                 onClick={() => go(i)}
                 className={`flex items-center gap-2 rounded-lg px-3 py-1.5 text-sm transition-colors ${
                   active
-                    ? "bg-cyan-500/15 text-cyan-300"
+                    ? "bg-sunken text-ink"
                     : done
-                      ? "text-slate-300 hover:bg-white/5"
-                      : "text-slate-500 hover:bg-white/5"
+                      ? "text-ink-2 hover:bg-sunken"
+                      : "text-faint hover:bg-sunken"
                 }`}
               >
                 <span
                   className={`flex h-5 w-5 items-center justify-center rounded-full text-[11px] ${
-                    done ? "bg-emerald-500/20 text-emerald-300" : "bg-white/10"
+                    done ? "bg-emerald-500/20 text-emerald-700" : "bg-sunken"
                   }`}
                 >
                   {done ? <Check className="h-3 w-3" /> : i + 1}
@@ -97,17 +97,17 @@ export default function AssessmentWizard() {
           <button
             onClick={() => go(domains.length)}
             className={`rounded-lg px-3 py-1.5 text-sm ${
-              showResults ? "bg-cyan-500/15 text-cyan-300" : "text-slate-500 hover:bg-white/5"
+              showResults ? "bg-sunken text-ink" : "text-faint hover:bg-sunken"
             }`}
           >
             Results
           </button>
         </div>
         <div className="mt-4 flex items-center gap-3">
-          <div className="h-1.5 flex-1 rounded-full bg-white/5">
-            <div className="h-1.5 rounded-full bg-cyan-400 transition-all" style={{ width: `${progress}%` }} />
+          <div className="h-1.5 flex-1 rounded-full bg-sunken">
+            <div className="h-1.5 rounded-full bg-ink transition-all" style={{ width: `${progress}%` }} />
           </div>
-          <span className="text-xs text-slate-400 tabular-nums">
+          <span className="text-xs text-muted tabular-nums">
             {answeredCount}/{allQuestions.length} answered
           </span>
         </div>
@@ -122,12 +122,12 @@ export default function AssessmentWizard() {
               <div key={q.id} className="card p-5">
                 <div className="flex items-start justify-between gap-4">
                   <div>
-                    <p className="text-xs text-slate-500">
+                    <p className="text-xs text-faint">
                       Question {qi + 1} of {domain.questions.length}
-                      {q.weight === 3 && <span className="ml-2 text-red-300">· Critical control</span>}
+                      {q.weight === 3 && <span className="ml-2 text-red-700">· Critical control</span>}
                     </p>
-                    <p className="mt-1 font-medium text-white">{q.text}</p>
-                    <p className="mt-1 text-sm text-slate-400">{q.help}</p>
+                    <p className="mt-1 font-medium text-ink">{q.text}</p>
+                    <p className="mt-1 text-sm text-muted">{q.help}</p>
                   </div>
                 </div>
                 <div className="mt-4 flex flex-wrap gap-2">
@@ -140,8 +140,8 @@ export default function AssessmentWizard() {
                         aria-pressed={selected}
                         className={`rounded-lg border px-4 py-2 text-sm transition-colors ${
                           selected
-                            ? "border-cyan-400 bg-cyan-400/15 text-cyan-200"
-                            : "border-white/10 text-slate-300 hover:border-white/25"
+                            ? "border-ink bg-sunken text-ink"
+                            : "border-line text-ink-2 hover:border-line-strong"
                         }`}
                       >
                         {o.label}
@@ -157,14 +157,14 @@ export default function AssessmentWizard() {
             <div className="flex gap-2">
               <button
                 onClick={loadDemo}
-                className="flex items-center gap-2 rounded-lg border border-white/10 px-4 py-2 text-sm text-slate-300 hover:border-white/25"
+                className="flex items-center gap-2 rounded-lg border border-line px-4 py-2 text-sm text-ink-2 hover:border-line-strong"
               >
                 <Sparkles className="h-4 w-4" /> Fill with demo answers
               </button>
               {answeredCount > 0 && (
                 <button
                   onClick={reset}
-                  className="flex items-center gap-2 rounded-lg px-4 py-2 text-sm text-slate-500 hover:text-slate-300"
+                  className="flex items-center gap-2 rounded-lg px-4 py-2 text-sm text-faint hover:text-ink-2"
                 >
                   <RotateCcw className="h-4 w-4" /> Start over
                 </button>
@@ -174,7 +174,7 @@ export default function AssessmentWizard() {
               {step > 0 && (
                 <button
                   onClick={() => go(step - 1)}
-                  className="flex items-center gap-2 rounded-lg border border-white/10 px-4 py-2 text-sm text-slate-300 hover:border-white/25"
+                  className="flex items-center gap-2 rounded-lg border border-line px-4 py-2 text-sm text-ink-2 hover:border-line-strong"
                 >
                   <ArrowLeft className="h-4 w-4" /> Back
                 </button>
@@ -182,7 +182,7 @@ export default function AssessmentWizard() {
               <button
                 onClick={() => go(step + 1)}
                 className={`flex items-center gap-2 rounded-lg px-4 py-2 text-sm font-medium ${
-                  domainDone ? "bg-cyan-500 text-slate-950 hover:bg-cyan-400" : "bg-white/10 text-slate-300 hover:bg-white/15"
+                  domainDone ? "bg-ink text-paper hover:bg-black" : "bg-sunken text-ink-2 hover:bg-line"
                 }`}
               >
                 {step === domains.length - 1 ? "See results" : "Next"} <ArrowRight className="h-4 w-4" />

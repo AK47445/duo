@@ -7,12 +7,40 @@
   --font-body: var(--font-instrument), system-ui, sans-serif;
 }
 
+/* Design tokens, shared with the landing page */
+@theme {
+  --color-paper: #f3f2ee; /* page background */
+  --color-surface: #ffffff; /* cards */
+  --color-sunken: #ebeae5; /* tracks, hover, wells */
+  --color-ink: #161615; /* headings, primary */
+  --color-ink-2: #3b3a37; /* body text */
+  --color-muted: #6b6a65; /* secondary text */
+  --color-faint: #8c8b85; /* captions */
+  --color-line: #e2e0da; /* hairlines */
+  --color-line-strong: #c9c7c0;
+  --color-accent: #d4472b; /* brand red-orange, used sparingly */
+}
+
 html {
   scroll-behavior: smooth;
 }
 
+body {
+  background: var(--color-paper);
+  color: var(--color-ink-2);
+}
+
 @layer components {
   .card {
-    @apply rounded-xl border border-white/10 bg-[#0d182d]/80 shadow-lg shadow-black/20;
+    @apply rounded-lg border border-line bg-surface;
+  }
+  .eyebrow {
+    @apply text-[11px] font-medium tracking-[0.08em] text-faint uppercase;
+  }
+  .page-title {
+    @apply font-display text-4xl leading-none font-bold tracking-[-0.03em] text-ink;
+  }
+  .section-title {
+    @apply font-display text-lg font-semibold tracking-[-0.01em] text-ink;
   }
 }

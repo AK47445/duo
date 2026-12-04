@@ -60,16 +60,16 @@ export default function FinancialCalculator() {
   return (
     <div className="space-y-6">
       {usingDemo ? (
-        <p className="flex flex-wrap items-center gap-2 rounded-lg border border-amber-400/30 bg-amber-400/10 px-4 py-2.5 text-sm text-amber-200">
+        <p className="flex flex-wrap items-center gap-2 rounded-lg border border-amber-600/25 bg-amber-400/10 px-4 py-2.5 text-sm text-amber-900">
           <Info className="h-4 w-4 shrink-0" />
           Using demo assessment answers.
-          <Link href="/assessment" className="underline underline-offset-2 hover:text-amber-100">
+          <Link href="/assessment" className="underline underline-offset-2 hover:text-amber-950">
             Take the assessment
           </Link>
           to use your own.
         </p>
       ) : (
-        <p className="flex flex-wrap items-center gap-2 rounded-lg border border-cyan-400/20 bg-cyan-400/5 px-4 py-2.5 text-sm text-cyan-200">
+        <p className="flex flex-wrap items-center gap-2 rounded-lg border border-line bg-paper px-4 py-2.5 text-sm text-ink">
           <Info className="h-4 w-4 shrink-0" />
           Based on your saved risk assessment.
           <Link href="/assessment" className="underline underline-offset-2">
@@ -80,21 +80,21 @@ export default function FinancialCalculator() {
 
       {/* Company profile */}
       <div className="card p-5">
-        <h2 className="font-medium text-white">Company profile</h2>
-        <p className="mb-4 text-xs text-slate-500">Change these to see how the numbers scale</p>
+        <h2 className="section-title">Company profile</h2>
+        <p className="mb-4 text-xs text-faint">Change these to see how the numbers scale</p>
         <div className="grid gap-4 sm:grid-cols-3">
           {fields.map((f) => (
             <label key={f.key} className="block">
-              <span className="text-sm text-slate-400">{f.label}</span>
-              <div className="mt-1.5 flex items-center rounded-lg border border-white/10 bg-white/[0.03] focus-within:border-cyan-400">
-                {f.prefix && <span className="pl-3 text-slate-500">{f.prefix}</span>}
+              <span className="text-sm text-muted">{f.label}</span>
+              <div className="mt-1.5 flex items-center rounded-lg border border-line bg-paper focus-within:border-ink">
+                {f.prefix && <span className="pl-3 text-faint">{f.prefix}</span>}
                 <input
                   type="number"
                   min={0}
                   step={f.step}
                   value={profile[f.key]}
                   onChange={(e) => setField(f.key, e.target.value)}
-                  className="w-full bg-transparent px-3 py-2 text-white tabular-nums outline-none"
+                  className="w-full bg-transparent px-3 py-2 text-ink tabular-nums outline-none"
                 />
               </div>
             </label>
@@ -104,31 +104,31 @@ export default function FinancialCalculator() {
 
       {/* KPIs */}
       <section className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-        <KpiCard label="Expected annual loss" value={compact.format(losses.total)} sub="Across all 5 threats" icon={DollarSign} tone="amber" />
-        <KpiCard label="Biggest financial risk" value={top.threat} sub={`${compact.format(top.ale)} per year`} icon={AlertTriangle} tone="red" />
+        <KpiCard label="Expected annual loss" value={compact.format(losses.total)} sub="Across all 5 threats" icon={DollarSign} tone="warn" />
+        <KpiCard label="Biggest financial risk" value={top.threat} sub={`${compact.format(top.ale)} per year`} icon={AlertTriangle} tone="bad" />
         <KpiCard
           label="After selected fixes"
           value={compact.format(afterPlan)}
           sub={`${losses.total ? pct(planReduction / losses.total) : "0%"} lower expected loss`}
           icon={TrendingDown}
-          tone="emerald"
+          tone="good"
         />
         <KpiCard
           label="Return on fixes"
           value={multiple(planReduction, planCost)}
           sub={`${compact.format(planCost)}/yr spend → ${compact.format(planReduction)}/yr less risk`}
           icon={PiggyBank}
-          tone="cyan"
+          tone="neutral"
         />
       </section>
 
       {/* Loss by threat */}
       <div className="card p-5">
-        <h2 className="font-medium text-white">Expected annual loss by threat</h2>
-        <p className="mb-5 text-xs text-slate-500">Likelihood per year × cost per incident</p>
+        <h2 className="section-title">Expected annual loss by threat</h2>
+        <p className="mb-5 text-xs text-faint">Likelihood per year × cost per incident</p>
         <div className="overflow-x-auto">
           <table className="w-full text-left text-sm">
-            <thead className="text-xs uppercase tracking-wide text-slate-500">
+            <thead className="text-xs uppercase tracking-wide text-faint">
               <tr>
                 <th className="pb-3 font-medium">Threat</th>
                 <th className="pb-3 pr-4 text-right font-medium whitespace-nowrap">Exposure</th>
@@ -137,22 +137,22 @@ export default function FinancialCalculator() {
                 <th className="w-[30%] pb-3 pl-6 font-medium whitespace-nowrap">Expected annual loss</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-white/5">
+            <tbody className="divide-y divide-line">
               {losses.rows.map((r) => (
                 <tr key={r.threat}>
                   <td className="py-3 pr-4">
-                    <p className="text-slate-200">{r.threat}</p>
-                    <p className="text-xs text-slate-500">{threatModels[r.threat].explain}</p>
+                    <p className="text-ink">{r.threat}</p>
+                    <p className="text-xs text-faint">{threatModels[r.threat].explain}</p>
                   </td>
-                  <td className="py-3 pr-4 text-right text-slate-400 tabular-nums">{r.exposure}/100</td>
-                  <td className="py-3 pr-4 text-right text-slate-300 tabular-nums">{pct(r.likelihood)}</td>
-                  <td className="py-3 pr-4 text-right text-slate-300 tabular-nums">{usd.format(r.impact)}</td>
+                  <td className="py-3 pr-4 text-right text-muted tabular-nums">{r.exposure}/100</td>
+                  <td className="py-3 pr-4 text-right text-ink-2 tabular-nums">{pct(r.likelihood)}</td>
+                  <td className="py-3 pr-4 text-right text-ink-2 tabular-nums">{usd.format(r.impact)}</td>
                   <td className="py-3 pl-6">
                     <div className="flex items-center gap-3">
-                      <div className="h-2 flex-1 rounded-full bg-white/5">
-                        <div className="h-2 rounded-full bg-amber-500" style={{ width: `${(r.ale / maxAle) * 100}%` }} />
+                      <div className="h-2 flex-1 rounded-full bg-sunken">
+                        <div className="h-2 rounded-full bg-ink" style={{ width: `${(r.ale / maxAle) * 100}%` }} />
                       </div>
-                      <span className="w-20 text-right font-medium text-white tabular-nums">{compact.format(r.ale)}</span>
+                      <span className="w-20 text-right font-medium text-ink tabular-nums">{compact.format(r.ale)}</span>
                     </div>
                   </td>
                 </tr>
@@ -166,23 +166,23 @@ export default function FinancialCalculator() {
       <div className="card p-5">
         <div className="flex flex-wrap items-end justify-between gap-2">
           <div>
-            <h2 className="font-medium text-white">Security investment plan</h2>
-            <p className="text-xs text-slate-500">
+            <h2 className="section-title">Security investment plan</h2>
+            <p className="text-xs text-faint">
               Tick fixes to add them to the plan. Ranked by net benefit (risk reduced minus yearly cost).
             </p>
           </div>
           {selected && (
-            <button onClick={() => setSelected(null)} className="text-xs text-slate-400 hover:text-slate-200">
+            <button onClick={() => setSelected(null)} className="text-xs text-muted hover:text-ink">
               Reset to recommended
             </button>
           )}
         </div>
         {rois.length === 0 ? (
-          <p className="mt-4 text-sm text-emerald-300">Every control is already in place.</p>
+          <p className="mt-4 text-sm text-emerald-700">Every control is already in place.</p>
         ) : (
           <div className="mt-4 overflow-x-auto">
             <table className="w-full text-left text-sm">
-              <thead className="text-xs uppercase tracking-wide text-slate-500">
+              <thead className="text-xs uppercase tracking-wide text-faint">
                 <tr>
                   <th className="w-8 pb-3" />
                   <th className="pb-3 font-medium">Fix</th>
@@ -194,31 +194,31 @@ export default function FinancialCalculator() {
                   </th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-white/5">
+              <tbody className="divide-y divide-line">
                 {rois.slice(0, 10).map((r) => {
                   const on = plan.includes(r.id);
                   return (
-                    <tr key={r.id} className={on ? "bg-cyan-400/[0.04]" : ""}>
+                    <tr key={r.id} className={on ? "bg-paper" : ""}>
                       <td className="py-3 pl-1">
                         <input
                           type="checkbox"
                           checked={on}
                           onChange={() => toggle(r.id)}
-                          className="h-4 w-4 accent-cyan-400"
+                          className="h-4 w-4 accent-[#161615]"
                           aria-label={`Include: ${r.fix}`}
                         />
                       </td>
-                      <td className="max-w-md py-3 pr-4 text-slate-200">{r.fix}</td>
-                      <td className="py-3 pr-4 text-right text-slate-400 tabular-nums">{usd.format(r.cost)}</td>
-                      <td className="py-3 pr-4 text-right text-slate-300 tabular-nums">{usd.format(r.riskReduction)}</td>
+                      <td className="max-w-md py-3 pr-4 text-ink">{r.fix}</td>
+                      <td className="py-3 pr-4 text-right text-muted tabular-nums">{usd.format(r.cost)}</td>
+                      <td className="py-3 pr-4 text-right text-ink-2 tabular-nums">{usd.format(r.riskReduction)}</td>
                       <td
                         className={`py-3 pr-4 text-right font-medium tabular-nums ${
-                          r.netBenefit >= 0 ? "text-emerald-300" : "text-red-300"
+                          r.netBenefit >= 0 ? "text-emerald-700" : "text-red-700"
                         }`}
                       >
                         {usd.format(r.netBenefit)}
                       </td>
-                      <td className="py-3 text-right text-slate-300 tabular-nums">{multiple(r.riskReduction, r.cost)}</td>
+                      <td className="py-3 text-right text-ink-2 tabular-nums">{multiple(r.riskReduction, r.cost)}</td>
                     </tr>
                   );
                 })}
@@ -226,13 +226,13 @@ export default function FinancialCalculator() {
             </table>
           </div>
         )}
-        <p className="mt-4 text-xs text-slate-500">
+        <p className="mt-4 text-xs text-faint">
           Fixes overlap (several reduce the same threat), so the plan total is recalculated together rather than
           added up row by row.
         </p>
       </div>
 
-      <p className="text-xs leading-relaxed text-slate-500">
+      <p className="text-xs leading-relaxed text-faint">
         Illustrative model. Likelihoods and costs are planning assumptions set in <code>lib/financial.ts</code>, not
         industry statistics or a quote. Use them to compare options, not as a forecast.
       </p>

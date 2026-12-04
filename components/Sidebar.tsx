@@ -35,21 +35,17 @@ export default function Sidebar() {
 
   return (
     <aside
-      className={`sticky top-0 flex h-screen shrink-0 flex-col border-r border-white/10 bg-[#0b1426] transition-[width] duration-200 ${
+      className={`sticky top-0 flex h-screen shrink-0 flex-col border-r border-line bg-paper transition-[width] duration-200 ${
         collapsed ? "w-[68px]" : "w-60"
       }`}
     >
-      <Link href="/" className="flex h-16 items-center gap-2 px-4" title="Back to home">
-        <ShieldHalf className="h-7 w-7 shrink-0 text-cyan-400" />
-        {!collapsed && (
-          <div className="leading-tight">
-            <p className="font-semibold text-white">RiskLens AI</p>
-            <p className="text-[11px] text-slate-400">Cyber risk management</p>
-          </div>
-        )}
+      <Link href="/" className="flex h-16 items-center gap-2 border-b border-line px-5" title="Back to home">
+        <ShieldHalf className="h-5 w-5 shrink-0 text-ink" />
+        {!collapsed && <span className="font-display text-lg font-bold tracking-[-0.02em] text-ink">RiskLens AI</span>}
       </Link>
 
-      <nav className="flex-1 space-y-1 px-2 py-4">
+      {!collapsed && <p className="eyebrow px-5 pt-6 pb-1">Workspace</p>}
+      <nav className="flex-1 space-y-0.5 px-3 py-2">
         {navItems.map((item, i) => {
           const Icon = icons[i];
           const active = pathname.startsWith(item.href);
@@ -58,13 +54,11 @@ export default function Sidebar() {
               key={item.href}
               href={item.href}
               title={collapsed ? item.label : undefined}
-              className={`flex items-center gap-3 rounded-lg px-3 py-2 text-sm transition-colors ${
-                active
-                  ? "bg-cyan-500/15 text-cyan-300"
-                  : "text-slate-400 hover:bg-white/5 hover:text-slate-200"
+              className={`flex items-center gap-3 rounded-md px-2.5 py-2 text-[14px] transition-colors ${
+                active ? "bg-ink font-medium text-paper" : "text-muted hover:bg-sunken hover:text-ink"
               }`}
             >
-              <Icon className="h-[18px] w-[18px] shrink-0" />
+              <Icon className="h-4 w-4 shrink-0" strokeWidth={1.75} />
               {!collapsed && <span>{item.label}</span>}
             </Link>
           );
@@ -73,7 +67,7 @@ export default function Sidebar() {
 
       <button
         onClick={() => setCollapsed((c) => !c)}
-        className="m-2 flex items-center gap-3 rounded-lg px-3 py-2 text-sm text-slate-400 hover:bg-white/5 hover:text-slate-200"
+        className="m-3 flex items-center gap-3 rounded-md px-2.5 py-2 text-[13px] text-faint hover:bg-sunken hover:text-ink"
         aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"}
       >
         {collapsed ? (

@@ -9,17 +9,17 @@ import RiskHeatmap from "@/components/RiskHeatmap";
 import RiskForm, { emptyDraft } from "./RiskForm";
 
 const levelBadge: Record<string, string> = {
-  Critical: "bg-red-500/20 text-red-300",
-  High: "bg-orange-500/20 text-orange-300",
-  Medium: "bg-yellow-500/15 text-yellow-300",
-  Low: "bg-emerald-500/15 text-emerald-300",
+  Critical: "bg-red-500/20 text-red-700",
+  High: "bg-orange-500/20 text-orange-700",
+  Medium: "bg-yellow-500/15 text-yellow-700",
+  Low: "bg-emerald-500/15 text-emerald-700",
 };
 
 const statusStyle: Record<RiskStatus, string> = {
-  Open: "text-red-300",
-  "In progress": "text-amber-300",
-  Mitigated: "text-emerald-300",
-  Accepted: "text-slate-400",
+  Open: "text-red-700",
+  "In progress": "text-amber-700",
+  Mitigated: "text-emerald-700",
+  Accepted: "text-muted",
 };
 
 const levelsOrder = ["Critical", "High", "Medium", "Low"] as const;
@@ -73,26 +73,26 @@ export default function RiskRegister() {
               {n} {l}
             </button>
           ))}
-          <span className="px-2 py-1.5 text-sm text-slate-500">{active.length} active risks</span>
+          <span className="px-2 py-1.5 text-sm text-faint">{active.length} active risks</span>
         </div>
         <div className="flex flex-wrap gap-2">
           <button
             onClick={() => {
               if (confirm("Replace the register with the sample risks? Your changes will be lost.")) resetToSample();
             }}
-            className="flex items-center gap-1.5 rounded-lg px-3 py-2 text-sm text-slate-500 hover:text-slate-300"
+            className="flex items-center gap-1.5 rounded-lg px-3 py-2 text-sm text-faint hover:text-ink-2"
           >
             <RotateCcw className="h-4 w-4" /> Reset to sample
           </button>
           <button
             onClick={importGaps}
-            className="flex items-center gap-1.5 rounded-lg border border-white/10 px-3 py-2 text-sm text-slate-300 hover:border-white/25"
+            className="flex items-center gap-1.5 rounded-lg border border-line px-3 py-2 text-sm text-ink-2 hover:border-line-strong"
           >
             <Download className="h-4 w-4" /> Import assessment gaps
           </button>
           <button
             onClick={() => setEditing("new")}
-            className="flex items-center gap-1.5 rounded-lg bg-cyan-500 px-3 py-2 text-sm font-medium text-slate-950 hover:bg-cyan-400"
+            className="flex items-center gap-1.5 rounded-lg bg-ink px-3 py-2 text-sm font-medium text-paper hover:bg-black"
           >
             <Plus className="h-4 w-4" /> Add risk
           </button>
@@ -100,9 +100,9 @@ export default function RiskRegister() {
       </div>
 
       {notice && (
-        <p className="flex items-center justify-between rounded-lg border border-cyan-400/20 bg-cyan-400/5 px-4 py-2.5 text-sm text-cyan-200">
+        <p className="flex items-center justify-between rounded-lg border border-line bg-paper px-4 py-2.5 text-sm text-ink">
           {notice}
-          <button onClick={() => setNotice(null)} className="text-cyan-300/70 hover:text-cyan-200">
+          <button onClick={() => setNotice(null)} className="text-muted hover:text-ink">
             Dismiss
           </button>
         </p>
@@ -112,19 +112,19 @@ export default function RiskRegister() {
         {/* Table */}
         <div className="card min-w-0 p-5">
           <div className="mb-4 flex flex-wrap gap-2">
-            <div className="flex min-w-48 flex-1 items-center gap-2 rounded-lg border border-white/10 bg-white/[0.03] px-3 focus-within:border-cyan-400">
-              <Search className="h-4 w-4 text-slate-500" />
+            <div className="flex min-w-48 flex-1 items-center gap-2 rounded-lg border border-line bg-paper px-3 focus-within:border-ink">
+              <Search className="h-4 w-4 text-faint" />
               <input
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="Search risks, owners, threats…"
-                className="w-full bg-transparent py-2 text-sm text-white outline-none"
+                className="w-full bg-transparent py-2 text-sm text-ink outline-none"
               />
             </div>
             <select
               value={statusFilter}
               onChange={(e) => setStatusFilter(e.target.value as typeof statusFilter)}
-              className="rounded-lg border border-white/10 bg-[#0d182d] px-3 py-2 text-sm text-slate-300"
+              className="rounded-lg border border-line bg-surface px-3 py-2 text-sm text-ink-2"
             >
               <option value="Active">Active (open + in progress)</option>
               <option value="All">All statuses</option>
@@ -138,7 +138,7 @@ export default function RiskRegister() {
 
           <div className="overflow-x-auto">
             <table className="w-full text-left text-sm">
-              <thead className="text-xs uppercase tracking-wide text-slate-500">
+              <thead className="text-xs uppercase tracking-wide text-faint">
                 <tr>
                   <th className="pb-3 pr-3 font-medium">ID</th>
                   <th className="pb-3 pr-3 font-medium">Risk</th>
@@ -149,31 +149,31 @@ export default function RiskRegister() {
                   <th className="pb-3" />
                 </tr>
               </thead>
-              <tbody className="divide-y divide-white/5">
+              <tbody className="divide-y divide-line">
                 {rows.map((r) => {
                   const level = riskLevel(r.likelihood, r.impact);
                   return (
                     <tr key={r.id} className="align-top">
-                      <td className="py-3 pr-3 font-mono text-xs whitespace-nowrap text-cyan-400">{r.id}</td>
+                      <td className="py-3 pr-3 font-mono text-xs whitespace-nowrap text-muted">{r.id}</td>
                       <td className="py-3 pr-3">
-                        <p className="text-slate-200">{r.title}</p>
-                        <p className="text-xs text-slate-500">
+                        <p className="text-ink">{r.title}</p>
+                        <p className="text-xs text-faint">
                           {r.threat}
                           {r.source?.startsWith("assessment:") && " · from assessment"}
                         </p>
                       </td>
-                      <td className="py-3 pr-3 text-center text-slate-400 tabular-nums whitespace-nowrap">
+                      <td className="py-3 pr-3 text-center text-muted tabular-nums whitespace-nowrap">
                         {r.likelihood} × {r.impact}
                       </td>
                       <td className="py-3 pr-3">
                         <span className={`rounded-full px-2 py-0.5 text-xs ${levelBadge[level]}`}>{level}</span>
                       </td>
-                      <td className="py-3 pr-3 text-slate-400">{r.owner || "—"}</td>
+                      <td className="py-3 pr-3 text-muted">{r.owner || "—"}</td>
                       <td className="py-3 pr-3">
                         <select
                           value={r.status}
                           onChange={(e) => updateRisk(r.id, { status: e.target.value as RiskStatus })}
-                          className={`rounded-md border border-white/10 bg-[#0d182d] px-2 py-1 text-xs ${statusStyle[r.status]}`}
+                          className={`rounded-md border border-line bg-surface px-2 py-1 text-xs ${statusStyle[r.status]}`}
                           aria-label={`Status of ${r.id}`}
                         >
                           {statuses.map((s) => (
@@ -186,7 +186,7 @@ export default function RiskRegister() {
                       <td className="py-3 whitespace-nowrap">
                         <button
                           onClick={() => setEditing(r)}
-                          className="p-1.5 text-slate-500 hover:text-slate-200"
+                          className="p-1.5 text-faint hover:text-ink"
                           aria-label={`Edit ${r.id}`}
                         >
                           <Pencil className="h-4 w-4" />
@@ -195,7 +195,7 @@ export default function RiskRegister() {
                           onClick={() => {
                             if (confirm(`Delete ${r.id}: ${r.title}?`)) deleteRisk(r.id);
                           }}
-                          className="p-1.5 text-slate-500 hover:text-red-300"
+                          className="p-1.5 text-faint hover:text-red-700"
                           aria-label={`Delete ${r.id}`}
                         >
                           <Trash2 className="h-4 w-4" />
@@ -206,14 +206,14 @@ export default function RiskRegister() {
                 })}
               </tbody>
             </table>
-            {rows.length === 0 && <p className="py-8 text-center text-sm text-slate-500">No risks match these filters.</p>}
+            {rows.length === 0 && <p className="py-8 text-center text-sm text-faint">No risks match these filters.</p>}
           </div>
         </div>
 
         {/* Heatmap */}
         <div className="card p-5 xl:w-[340px]">
-          <h2 className="font-medium text-white">Heatmap</h2>
-          <p className="mb-4 text-xs text-slate-500">Active risks only</p>
+          <h2 className="section-title">Heatmap</h2>
+          <p className="mb-4 text-xs text-faint">Active risks only</p>
           <RiskHeatmap risks={active} stacked />
         </div>
       </div>

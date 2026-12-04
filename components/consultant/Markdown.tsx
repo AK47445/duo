@@ -3,8 +3,8 @@ import { Fragment, type ReactNode } from "react";
 /** Inline **bold** and _italic_. */
 function inline(text: string): ReactNode[] {
   return text.split(/(\*\*[^*]+\*\*|_[^_]+_)/g).map((part, i) => {
-    if (part.startsWith("**") && part.endsWith("**")) return <strong key={i} className="font-semibold text-white">{part.slice(2, -2)}</strong>;
-    if (part.length > 2 && part.startsWith("_") && part.endsWith("_")) return <em key={i} className="text-slate-400">{part.slice(1, -1)}</em>;
+    if (part.startsWith("**") && part.endsWith("**")) return <strong key={i} className="font-semibold text-ink">{part.slice(2, -2)}</strong>;
+    if (part.length > 2 && part.startsWith("_") && part.endsWith("_")) return <em key={i} className="text-muted">{part.slice(1, -1)}</em>;
     return <Fragment key={i}>{part}</Fragment>;
   });
 }

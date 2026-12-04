@@ -18,11 +18,11 @@ async function SectionContent({ params }: { params: PageProps<"/[section]">["par
 
   return (
     <>
-      <h1 className="text-2xl font-semibold text-white">{item.label}</h1>
+      <h1 className="page-title">{item.label}</h1>
       <div className="card mt-6 flex flex-col items-center gap-3 p-12 text-center">
-        <Construction className="h-8 w-8 text-cyan-400" />
-        <p className="text-slate-300">This module is coming in a later phase.</p>
-        <p className="text-sm text-slate-500">See the roadmap in the README.</p>
+        <Construction className="h-8 w-8 text-muted" />
+        <p className="text-ink-2">This module is coming in a later phase.</p>
+        <p className="text-sm text-faint">See the roadmap in the README.</p>
       </div>
     </>
   );

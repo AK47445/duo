@@ -6,10 +6,10 @@ import { riskLevel } from "@/lib/demo-data";
 type HeatmapRisk = { id: string; title: string; likelihood: number; impact: number; owner: string };
 
 const levelStyle: Record<string, string> = {
-  Critical: "bg-red-500/70 hover:bg-red-500/90",
-  High: "bg-orange-500/60 hover:bg-orange-500/80",
-  Medium: "bg-yellow-500/45 hover:bg-yellow-500/65",
-  Low: "bg-emerald-500/35 hover:bg-emerald-500/55",
+  Critical: "bg-[#d4472b] text-white hover:bg-[#b93b22]",
+  High: "bg-[#e8a089] text-ink hover:bg-[#df8a6f]",
+  Medium: "bg-[#f1dcc4] text-ink hover:bg-[#ead0b1]",
+  Low: "bg-[#e4e6dc] text-ink hover:bg-[#d8dbcd]",
 };
 
 export default function RiskHeatmap({ risks, stacked = false }: { risks: HeatmapRisk[]; stacked?: boolean }) {
@@ -24,7 +24,7 @@ export default function RiskHeatmap({ risks, stacked = false }: { risks: Heatmap
     <div className={`flex flex-col gap-5 ${stacked ? "" : "lg:flex-row"}`}>
       <div className="flex gap-2">
         <div className="flex items-center">
-          <span className="rotate-180 whitespace-nowrap text-xs text-slate-500 [writing-mode:vertical-rl]">Impact →</span>
+          <span className="rotate-180 whitespace-nowrap text-xs text-faint [writing-mode:vertical-rl]">Impact →</span>
         </div>
         <div>
           <div className="grid grid-cols-5 gap-1.5">
@@ -37,9 +37,9 @@ export default function RiskHeatmap({ risks, stacked = false }: { risks: Heatmap
                   <button
                     key={`${l}-${i}`}
                     onClick={() => setSelected(isSel ? null : { l, i })}
-                    className={`flex h-12 w-12 items-center justify-center rounded-md text-sm font-semibold text-white transition ${
+                    className={`flex h-12 w-12 items-center justify-center rounded-md text-sm font-semibold transition ${
                       levelStyle[level]
-                    } ${isSel ? "ring-2 ring-cyan-300" : ""}`}
+                    } ${isSel ? "ring-2 ring-ink" : ""}`}
                     aria-label={`Likelihood ${l}, impact ${i}: ${count} risks (${level})`}
                   >
                     {count || ""}
@@ -48,33 +48,33 @@ export default function RiskHeatmap({ risks, stacked = false }: { risks: Heatmap
               })
             )}
           </div>
-          <p className="mt-2 text-center text-xs text-slate-500">Likelihood →</p>
+          <p className="mt-2 text-center text-xs text-faint">Likelihood →</p>
         </div>
       </div>
 
       <div className="min-w-0 flex-1">
         {selected ? (
           <>
-            <p className="mb-2 text-sm text-slate-300">
+            <p className="mb-2 text-sm text-ink-2">
               Likelihood {selected.l} × Impact {selected.i}{" "}
-              <span className="text-slate-500">({riskLevel(selected.l, selected.i)})</span>
+              <span className="text-faint">({riskLevel(selected.l, selected.i)})</span>
             </p>
             {shown.length ? (
               <ul className="space-y-2">
                 {shown.map((r) => (
-                  <li key={r.id} className="rounded-lg border border-white/10 bg-white/[0.03] px-3 py-2 text-sm">
-                    <span className="mr-2 font-mono text-xs text-cyan-400">{r.id}</span>
-                    <span className="text-slate-200">{r.title}</span>
-                    <span className="block text-xs text-slate-500">Owner: {r.owner}</span>
+                  <li key={r.id} className="rounded-lg border border-line bg-paper px-3 py-2 text-sm">
+                    <span className="mr-2 font-mono text-xs text-muted">{r.id}</span>
+                    <span className="text-ink">{r.title}</span>
+                    <span className="block text-xs text-faint">Owner: {r.owner}</span>
                   </li>
                 ))}
               </ul>
             ) : (
-              <p className="text-sm text-slate-500">No risks in this cell.</p>
+              <p className="text-sm text-faint">No risks in this cell.</p>
             )}
           </>
         ) : (
-          <p className="text-sm text-slate-500">Click a cell to see the risks in it.</p>
+          <p className="text-sm text-faint">Click a cell to see the risks in it.</p>
         )}
       </div>
     </div>
