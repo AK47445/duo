@@ -3,7 +3,7 @@ import { Construction } from "lucide-react";
 import { navItems } from "@/lib/demo-data";
 
 // Sections that have their own page folder are excluded here.
-const built = ["/dashboard", "/assessment"];
+const built = ["/dashboard", "/assessment", "/financial"];
 const sections = navItems.filter((n) => !built.includes(n.href));
 
 export function generateStaticParams() {

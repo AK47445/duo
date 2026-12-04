@@ -3,9 +3,8 @@
 import { useEffect, useState } from "react";
 import { ArrowLeft, ArrowRight, RotateCcw, Sparkles, Check } from "lucide-react";
 import { domains, answerOptions, allQuestions, demoAnswers, type Answers, type Answer } from "@/lib/assessment";
+import { ASSESSMENT_KEY as STORAGE_KEY } from "@/lib/storage";
 import AssessmentResults from "./AssessmentResults";
-
-const STORAGE_KEY = "risklens.assessment.v1";
 
 export default function AssessmentWizard() {
   const [answers, setAnswers] = useState<Answers>({});
