@@ -21,10 +21,10 @@ const answerStyle: Record<string, string> = {
 };
 
 function ringColor(p: number) {
-  if (p >= 80) return "#3f7d58";
-  if (p >= 60) return "#c08a2c";
-  if (p >= 40) return "#d9733f";
-  return "#d4472b";
+  if (p >= 80) return "var(--color-good)";
+  if (p >= 60) return "var(--color-warn)";
+  if (p >= 40) return "var(--color-high)";
+  return "var(--color-accent)";
 }
 
 function Ring({ value }: { value: number }) {
@@ -32,7 +32,7 @@ function Ring({ value }: { value: number }) {
   return (
     <div className="relative h-20 w-20 shrink-0">
       <svg viewBox="0 0 72 72" className="h-20 w-20 -rotate-90">
-        <circle cx="36" cy="36" r="30" fill="none" stroke="#ebeae5" strokeWidth="7" />
+        <circle cx="36" cy="36" r="30" fill="none" stroke="var(--color-sunken)" strokeWidth="7" />
         <circle
           cx="36"
           cy="36"

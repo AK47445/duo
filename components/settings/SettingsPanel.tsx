@@ -11,6 +11,7 @@ import { useConsultant } from "@/components/consultant/ConsultantProvider";
 import { useAuth } from "@/components/auth/AuthProvider";
 import Link from "next/link";
 import { team } from "@/lib/team";
+import ExampleCompanies from "./ExampleCompanies";
 
 const numericFields: { key: NumericProfileKey; label: string; prefix?: string }[] = [
   { key: "annualRevenue", label: "Annual revenue", prefix: "$" },
@@ -132,14 +133,22 @@ export default function SettingsPanel() {
   }
 
   async function importData(file: File) {
+    importText(await file.text(), file.name);
+  }
+
+  function importText(text: string, fileName: string) {
     try {
-      const parsed = JSON.parse(await file.text()) as { app?: string; data?: Record<string, unknown> };
+      const parsed = JSON.parse(text) as { app?: string; example?: boolean; data?: Record<string, unknown> };
       if (parsed.app !== "risklens-ai" || !parsed.data) throw new Error("not a RiskLens export");
       const entries = Object.entries(parsed.data).filter(([k]) => EXPORT_KEYS.includes(k));
       if (!entries.length) throw new Error("nothing to import");
-      if (!window.confirm(`Replace your current data with ${entries.length} items from ${file.name}?`)) return;
+      if (!window.confirm(`Replace your current data with ${entries.length} items from ${fileName}?`)) return;
       for (const [k, v] of entries) localStorage.setItem(k, JSON.stringify(v));
-      window.location.reload();
+      // An example company opens on the dashboard so you see it straight away.
+      // A full page load on purpose, so every page and provider re-reads the new data.
+      // eslint-disable-next-line @next/next/no-location-assign-relative-destination
+      if (parsed.example) window.location.href = "/dashboard";
+      else window.location.reload();
     } catch (err) {
       setNotice(`Import failed: ${(err as Error).message}.`);
     }
@@ -169,10 +178,16 @@ export default function SettingsPanel() {
         <Section title="Account" text="Sign in to keep your data in sync across browsers and computers.">
           {!auth.configured ? (
             <p className="text-sm text-muted">
-              Logins aren&apos;t connected yet, so the app is in demo mode.{" "}
-              <Link href="/login" className="text-ink underline-offset-2 hover:underline">
-                See setup steps
-              </Link>
+              {process.env.NODE_ENV === "development" ? (
+                <>
+                  Logins aren&apos;t connected yet, so the app is in demo mode.{" "}
+                  <Link href="/login" className="text-ink underline-offset-2 hover:underline">
+                    See setup steps
+                  </Link>
+                </>
+              ) : (
+                "Accounts are coming soon. Until then, everything you enter is saved in this browser."
+              )}
             </p>
           ) : !auth.user ? (
             <div className="flex flex-wrap items-center justify-between gap-3">
@@ -297,7 +312,7 @@ export default function SettingsPanel() {
             </span>
           </Row>
         </dl>
-        {engine === "builtin" && (
+        {engine === "builtin" && process.env.NODE_ENV === "development" && (
           <div className="mt-4 rounded-md bg-sunken px-4 py-3 text-[13px] leading-relaxed text-ink-2">
             To switch to Claude, add your key to <code className="font-mono text-xs">.env.local</code> in the project
             folder and restart the dev server:
@@ -352,6 +367,19 @@ export default function SettingsPanel() {
           <span className="text-xs text-faint">Move your data to another browser or keep a backup.</span>
         </div>
       </Section>
+
+      {/* Example companies */}
+      <div id="examples" className="scroll-mt-6">
+        <Section
+          title="Example companies"
+          text="Drag one onto the page, or click Load it, to see RiskLens with a different business. Your own exported files can be dropped here too."
+        >
+          <ExampleCompanies onLoad={importText} />
+          <p className="mt-3 text-xs text-faint">
+            Loading replaces the data in this browser. Export first if you want to keep it.
+          </p>
+        </Section>
+      </div>
 
       {/* Danger zone */}
       <section className="rounded-lg border border-accent/30 bg-surface p-6">

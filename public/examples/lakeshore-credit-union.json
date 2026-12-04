@@ -1,0 +1,129 @@
+{
+  "app": "risklens-ai",
+  "exportedAt": "2026-12-01T12:00:00.000Z",
+  "example": true,
+  "data": {
+    "risklens.assessment.v1": {
+      "answers": {
+        "mfa-admin": "yes",
+        "mfa-all": "yes",
+        "offboarding": "yes",
+        "least-privilege": "yes",
+        "patching": "yes",
+        "edr": "yes",
+        "disk-encryption": "yes",
+        "usb": "partial",
+        "public-storage": "yes",
+        "cloud-logging": "yes",
+        "firewall": "yes",
+        "segmentation": "partial",
+        "training": "yes",
+        "phish-sim": "partial",
+        "helpdesk-verify": "yes",
+        "backups": "yes",
+        "restore-test": "yes",
+        "data-classification": "yes",
+        "ir-plan": "yes"
+      },
+      "step": 5
+    },
+    "risklens.history.v1": [
+      {
+        "date": "2026-06-15",
+        "score": 78
+      },
+      {
+        "date": "2026-07-15",
+        "score": 80
+      },
+      {
+        "date": "2026-08-15",
+        "score": 83
+      },
+      {
+        "date": "2026-09-15",
+        "score": 85
+      },
+      {
+        "date": "2026-10-15",
+        "score": 87
+      },
+      {
+        "date": "2026-12-01",
+        "score": 95
+      }
+    ],
+    "risklens.profile.v1": {
+      "name": "Lakeshore Credit Union",
+      "annualRevenue": 95000000,
+      "employees": 610,
+      "sensitiveRecords": 240000
+    },
+    "risklens.register.v1": [
+      {
+        "id": "R-01",
+        "title": "Wire-transfer fraud through spoofed member emails",
+        "threat": "Phishing",
+        "likelihood": 3,
+        "impact": 5,
+        "owner": "Fraud team",
+        "status": "In progress",
+        "notes": "",
+        "updatedAt": "2026-11-20"
+      },
+      {
+        "id": "R-02",
+        "title": "Branch network not fully separated from core banking",
+        "threat": "Ransomware",
+        "likelihood": 2,
+        "impact": 5,
+        "owner": "Network team",
+        "status": "In progress",
+        "notes": "",
+        "updatedAt": "2026-11-20"
+      },
+      {
+        "id": "R-03",
+        "title": "USB ports open on teller workstations",
+        "threat": "Data leakage",
+        "likelihood": 2,
+        "impact": 3,
+        "owner": "Branch operations",
+        "status": "Open",
+        "notes": "",
+        "updatedAt": "2026-11-20"
+      },
+      {
+        "id": "R-04",
+        "title": "Third-party loan software with shared admin account",
+        "threat": "Insider threats",
+        "likelihood": 2,
+        "impact": 4,
+        "owner": "Vendor management",
+        "status": "Mitigated",
+        "notes": "",
+        "updatedAt": "2026-11-20"
+      }
+    ],
+    "risklens.activity.v1": [
+      {
+        "date": "2026-11-26",
+        "event": "Tabletop ransomware exercise with the board",
+        "category": "Resilience",
+        "status": "Resolved"
+      },
+      {
+        "date": "2026-11-19",
+        "event": "Network segmentation phase 2 started",
+        "category": "Network",
+        "status": "In progress"
+      },
+      {
+        "date": "2026-11-05",
+        "event": "Annual NCUA exam: no findings on access control",
+        "category": "Compliance",
+        "status": "Resolved"
+      }
+    ]
+  }
+}

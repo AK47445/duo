@@ -1,0 +1,131 @@
+{
+  "app": "risklens-ai",
+  "exportedAt": "2026-12-01T12:00:00.000Z",
+  "example": true,
+  "data": {
+    "risklens.assessment.v1": {
+      "answers": {
+        "mfa-admin": "partial",
+        "mfa-all": "no",
+        "offboarding": "partial",
+        "least-privilege": "no",
+        "patching": "partial",
+        "edr": "partial",
+        "disk-encryption": "no",
+        "usb": "no",
+        "public-storage": "unsure",
+        "cloud-logging": "no",
+        "firewall": "yes",
+        "segmentation": "no",
+        "training": "partial",
+        "phish-sim": "no",
+        "helpdesk-verify": "no",
+        "backups": "yes",
+        "restore-test": "no",
+        "data-classification": "no",
+        "ir-plan": "no"
+      },
+      "step": 5
+    },
+    "risklens.history.v1": [
+      {
+        "date": "2026-12-01",
+        "score": 29
+      }
+    ],
+    "risklens.profile.v1": {
+      "name": "BrightSmile Dental Group",
+      "annualRevenue": 6500000,
+      "employees": 48,
+      "sensitiveRecords": 22000
+    },
+    "risklens.register.v1": [
+      {
+        "id": "R-01",
+        "title": "Front-desk PCs share one login",
+        "threat": "Insider threats",
+        "likelihood": 4,
+        "impact": 3,
+        "owner": "Office manager",
+        "status": "Open",
+        "notes": "",
+        "updatedAt": "2026-11-20"
+      },
+      {
+        "id": "R-02",
+        "title": "Patient records on unencrypted laptops",
+        "threat": "Data leakage",
+        "likelihood": 3,
+        "impact": 5,
+        "owner": "IT vendor",
+        "status": "Open",
+        "notes": "",
+        "updatedAt": "2026-11-20"
+      },
+      {
+        "id": "R-03",
+        "title": "Email phishing aimed at billing staff",
+        "threat": "Phishing",
+        "likelihood": 5,
+        "impact": 4,
+        "owner": "Practice owner",
+        "status": "Open",
+        "notes": "",
+        "updatedAt": "2026-11-20"
+      },
+      {
+        "id": "R-04",
+        "title": "Backups never test-restored",
+        "threat": "Ransomware",
+        "likelihood": 3,
+        "impact": 5,
+        "owner": "IT vendor",
+        "status": "In progress",
+        "notes": "",
+        "updatedAt": "2026-11-20"
+      },
+      {
+        "id": "R-05",
+        "title": "Imaging server on an old Windows version",
+        "threat": "Ransomware",
+        "likelihood": 4,
+        "impact": 4,
+        "owner": "IT vendor",
+        "status": "Open",
+        "notes": "",
+        "updatedAt": "2026-11-20"
+      },
+      {
+        "id": "R-06",
+        "title": "No plan for a breach notification",
+        "threat": "Data leakage",
+        "likelihood": 2,
+        "impact": 4,
+        "owner": "Practice owner",
+        "status": "Open",
+        "notes": "",
+        "updatedAt": "2026-11-20"
+      }
+    ],
+    "risklens.activity.v1": [
+      {
+        "date": "2026-11-24",
+        "event": "Backup restore test booked with IT vendor",
+        "category": "Resilience",
+        "status": "In progress"
+      },
+      {
+        "date": "2026-11-18",
+        "event": "Billing staff clicked a fake invoice email",
+        "category": "Awareness",
+        "status": "Open"
+      },
+      {
+        "date": "2026-11-10",
+        "event": "Firewall replaced at the main office",
+        "category": "Network",
+        "status": "Resolved"
+      }
+    ]
+  }
+}

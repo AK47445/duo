@@ -19,6 +19,45 @@
   --color-line: #e2e0da; /* hairlines */
   --color-line-strong: #c9c7c0;
   --color-accent: #d4472b; /* brand red-orange, used sparingly */
+
+  /* Severity scale (bars, rings, heatmap) */
+  --color-good: #3f7d58;
+  --color-warn: #c08a2c;
+  --color-high: #d9733f;
+  --color-heat-high: #e8a089;
+  --color-heat-med: #f1dcc4;
+  --color-heat-low: #e4e6dc;
+}
+
+/* Dark theme: the same tokens, re-inked. Toggled with the moon/sun button (stored in localStorage "theme"). */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --color-paper: #121211;
+  --color-surface: #1b1b19;
+  --color-sunken: #262623;
+  --color-ink: #f1efe9;
+  --color-ink-2: #d3d1ca;
+  --color-muted: #a3a19a;
+  --color-faint: #85837c;
+  --color-line: #2e2d2a;
+  --color-line-strong: #46443f;
+  --color-accent: #ec6a4c;
+  --color-good: #5fae80;
+  --color-warn: #d9a441;
+  --color-high: #e8854f;
+  --color-heat-high: #a6533e;
+  --color-heat-med: #6b5233;
+  --color-heat-low: #34362f;
+  /* status text colors used for badges and figures */
+  --color-emerald-700: #6fd19a;
+  --color-red-700: #ff8a78;
+  --color-amber-700: #f2c062;
+  --color-amber-900: #f6d58f;
+  --color-amber-950: #f9e2b0;
+  --color-yellow-700: #e8c75a;
+  --color-orange-700: #f5a06b;
 }
 
 /* Motion: used by the landing and login pages */
@@ -111,7 +150,8 @@ html {
 
 .login-grid {
   background-image:
-    linear-gradient(to right, #fff 1px, transparent 1px), linear-gradient(to bottom, #fff 1px, transparent 1px);
+    linear-gradient(to right, var(--color-paper) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--color-paper) 1px, transparent 1px);
   background-size: 44px 44px;
 }
 
@@ -185,6 +225,25 @@ body {
 }
 
 @media print {
+  /* Reports always print light, whatever theme is on screen */
+  html[data-theme="dark"] {
+    --color-paper: #f3f2ee;
+    --color-surface: #ffffff;
+    --color-sunken: #ebeae5;
+    --color-ink: #161615;
+    --color-ink-2: #3b3a37;
+    --color-muted: #6b6a65;
+    --color-faint: #8c8b85;
+    --color-line: #e2e0da;
+    --color-line-strong: #c9c7c0;
+    --color-accent: #d4472b;
+    --color-good: #3f7d58;
+    --color-warn: #c08a2c;
+    --color-high: #d9733f;
+    --color-emerald-700: #047857;
+    --color-red-700: #b91c1c;
+    --color-amber-700: #b45309;
+  }
   html,
   body {
     background: #fff;

@@ -30,7 +30,7 @@ type SectionId = (typeof sectionList)[number]["id"];
 
 const levelText: Record<string, string> = {
   Critical: "text-accent",
-  High: "text-[#c25a2c]",
+  High: "text-high",
   Medium: "text-amber-700",
   Low: "text-emerald-700",
 };
@@ -94,7 +94,7 @@ export default function ReportView() {
             <label key={s.id} className="flex cursor-pointer items-center gap-1.5 text-sm text-ink-2">
               <input
                 type="checkbox"
-                className="h-3.5 w-3.5 accent-[#161615]"
+                className="h-3.5 w-3.5 accent-ink"
                 checked={include[s.id]}
                 onChange={(e) => setInclude((p) => ({ ...p, [s.id]: e.target.checked }))}
               />

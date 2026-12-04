@@ -25,7 +25,7 @@ export default function ConsultantWidget() {
     <div className="fixed right-5 bottom-5 z-40 flex flex-col items-end gap-3 print:hidden">
       {open && (
         <div
-          className="flex h-[min(600px,calc(100vh-7rem))] w-[min(400px,calc(100vw-2.5rem))] flex-col overflow-hidden rounded-2xl border border-line bg-surface font-body shadow-xl shadow-black/10"
+          className="flex h-[min(600px,calc(100vh-7rem))] w-[min(400px,calc(100vw-2.5rem))] flex-col overflow-hidden rounded-2xl border border-line bg-surface font-body shadow-xl shadow-ink/10"
           role="dialog"
           aria-label="AI security consultant"
         >
@@ -61,12 +61,12 @@ export default function ConsultantWidget() {
       )}
       <button
         onClick={() => setOpen(!open)}
-        className="relative flex h-14 w-14 items-center justify-center rounded-full bg-ink text-paper shadow-lg shadow-black/20 transition hover:scale-105 hover:bg-black"
+        className="relative flex h-14 w-14 items-center justify-center rounded-full bg-ink text-paper shadow-lg shadow-ink/20 transition hover:scale-105 hover:bg-ink/85"
         aria-label={open ? "Close AI consultant" : "Open AI consultant"}
         title="AI Consultant"
       >
         {open ? <X className="h-6 w-6" /> : <Bot className="h-6 w-6" />}
-        {pending && !open && <span className="absolute top-1 right-1 h-3 w-3 animate-pulse rounded-full bg-white" />}
+        {pending && !open && <span className="absolute top-1 right-1 h-3 w-3 animate-pulse rounded-full bg-surface" />}
       </button>
     </div>
   );

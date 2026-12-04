@@ -160,7 +160,7 @@ export default function RiskForm({
           <button
             type="submit"
             disabled={!valid}
-            className="rounded-lg bg-ink px-4 py-2 text-sm font-medium text-paper hover:bg-black disabled:opacity-40"
+            className="rounded-lg bg-ink px-4 py-2 text-sm font-medium text-paper hover:bg-ink/85 disabled:opacity-40"
           >
             Save risk
           </button>

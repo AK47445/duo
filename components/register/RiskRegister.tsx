@@ -92,7 +92,7 @@ export default function RiskRegister() {
           </button>
           <button
             onClick={() => setEditing("new")}
-            className="flex items-center gap-1.5 rounded-lg bg-ink px-3 py-2 text-sm font-medium text-paper hover:bg-black"
+            className="flex items-center gap-1.5 rounded-lg bg-ink px-3 py-2 text-sm font-medium text-paper hover:bg-ink/85"
           >
             <Plus className="h-4 w-4" /> Add risk
           </button>

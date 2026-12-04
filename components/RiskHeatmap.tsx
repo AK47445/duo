@@ -6,10 +6,10 @@ import { riskLevel } from "@/lib/demo-data";
 type HeatmapRisk = { id: string; title: string; likelihood: number; impact: number; owner: string };
 
 const levelStyle: Record<string, string> = {
-  Critical: "bg-[#d4472b] text-white hover:bg-[#b93b22]",
-  High: "bg-[#e8a089] text-ink hover:bg-[#df8a6f]",
-  Medium: "bg-[#f1dcc4] text-ink hover:bg-[#ead0b1]",
-  Low: "bg-[#e4e6dc] text-ink hover:bg-[#d8dbcd]",
+  Critical: "bg-accent text-white hover:bg-accent/85",
+  High: "bg-heat-high text-ink hover:bg-heat-high/80",
+  Medium: "bg-heat-med text-ink hover:bg-heat-med/80",
+  Low: "bg-heat-low text-ink hover:bg-heat-low/80",
 };
 
 export default function RiskHeatmap({ risks, stacked = false }: { risks: HeatmapRisk[]; stacked?: boolean }) {

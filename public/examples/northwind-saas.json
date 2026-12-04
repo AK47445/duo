@@ -1,0 +1,140 @@
+{
+  "app": "risklens-ai",
+  "exportedAt": "2026-12-01T12:00:00.000Z",
+  "example": true,
+  "data": {
+    "risklens.assessment.v1": {
+      "answers": {
+        "mfa-admin": "yes",
+        "mfa-all": "yes",
+        "offboarding": "yes",
+        "least-privilege": "partial",
+        "patching": "yes",
+        "edr": "yes",
+        "disk-encryption": "yes",
+        "usb": "no",
+        "public-storage": "yes",
+        "cloud-logging": "partial",
+        "firewall": "yes",
+        "segmentation": "yes",
+        "training": "partial",
+        "phish-sim": "no",
+        "helpdesk-verify": "no",
+        "backups": "yes",
+        "restore-test": "partial",
+        "data-classification": "partial",
+        "ir-plan": "partial"
+      },
+      "step": 5
+    },
+    "risklens.history.v1": [
+      {
+        "date": "2026-06-15",
+        "score": 61
+      },
+      {
+        "date": "2026-07-15",
+        "score": 64
+      },
+      {
+        "date": "2026-08-15",
+        "score": 66
+      },
+      {
+        "date": "2026-09-15",
+        "score": 70
+      },
+      {
+        "date": "2026-10-15",
+        "score": 73
+      },
+      {
+        "date": "2026-12-01",
+        "score": 74
+      }
+    ],
+    "risklens.profile.v1": {
+      "name": "Northwind Analytics (SaaS)",
+      "annualRevenue": 18000000,
+      "employees": 130,
+      "sensitiveRecords": 900000
+    },
+    "risklens.register.v1": [
+      {
+        "id": "R-01",
+        "title": "Support team resets passwords without checking ID",
+        "threat": "Phishing",
+        "likelihood": 4,
+        "impact": 4,
+        "owner": "Support lead",
+        "status": "Open",
+        "notes": "",
+        "updatedAt": "2026-11-20"
+      },
+      {
+        "id": "R-02",
+        "title": "Engineers have production database access by default",
+        "threat": "Insider threats",
+        "likelihood": 3,
+        "impact": 5,
+        "owner": "CTO",
+        "status": "In progress",
+        "notes": "",
+        "updatedAt": "2026-11-20"
+      },
+      {
+        "id": "R-03",
+        "title": "Customer data copied into analytics sandboxes",
+        "threat": "Data leakage",
+        "likelihood": 3,
+        "impact": 4,
+        "owner": "Data team",
+        "status": "Open",
+        "notes": "",
+        "updatedAt": "2026-11-20"
+      },
+      {
+        "id": "R-04",
+        "title": "Audit logs kept for only 7 days",
+        "threat": "Cloud misconfig",
+        "likelihood": 2,
+        "impact": 3,
+        "owner": "Platform team",
+        "status": "Open",
+        "notes": "",
+        "updatedAt": "2026-11-20"
+      },
+      {
+        "id": "R-05",
+        "title": "No phishing tests since the company doubled in size",
+        "threat": "Phishing",
+        "likelihood": 4,
+        "impact": 3,
+        "owner": "People ops",
+        "status": "Open",
+        "notes": "",
+        "updatedAt": "2026-11-20"
+      }
+    ],
+    "risklens.activity.v1": [
+      {
+        "date": "2026-11-28",
+        "event": "SOC 2 Type I report received",
+        "category": "Compliance",
+        "status": "Resolved"
+      },
+      {
+        "date": "2026-11-21",
+        "event": "Just-in-time production access piloted",
+        "category": "Access control",
+        "status": "In progress"
+      },
+      {
+        "date": "2026-11-12",
+        "event": "Help desk tricked into a password reset",
+        "category": "Awareness",
+        "status": "Open"
+      }
+    ]
+  }
+}

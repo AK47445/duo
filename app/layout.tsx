@@ -3,7 +3,11 @@ import { Geist, Geist_Mono, Bricolage_Grotesque, Instrument_Sans } from "next/fo
 import AuthProvider from "@/components/auth/AuthProvider";
 import ConsultantProvider from "@/components/consultant/ConsultantProvider";
 import ConsultantWidget from "@/components/consultant/ConsultantWidget";
+import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
+
+// Runs before first paint so the saved theme never flashes the wrong colors.
+const themeScript = `try{var t=localStorage.getItem("theme");document.documentElement.setAttribute("data-theme",t==="dark"?"dark":"light")}catch(e){document.documentElement.setAttribute("data-theme","light")}`;
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -34,8 +38,13 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
+      data-theme="light"
+      suppressHydrationWarning
       className={`${geistSans.variable} ${geistMono.variable} ${display.variable} ${body.variable} antialiased`}
     >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
       <body className="min-h-screen">
         <AuthProvider>
           <ConsultantProvider>
@@ -43,6 +52,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             <ConsultantWidget />
           </ConsultantProvider>
         </AuthProvider>
+        <Analytics />
       </body>
     </html>
   );

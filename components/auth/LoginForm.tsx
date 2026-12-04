@@ -171,7 +171,28 @@ export default function LoginForm() {
 }
 
 /** Shown until the Supabase keys are added, so the page explains itself instead of failing. */
+/** What a visitor sees on the live site while accounts are switched off. */
+function AccountsComingSoon() {
+  return (
+    <div>
+      <h1 className="page-title">Accounts are coming soon</h1>
+      <p className="mt-3 leading-relaxed text-muted">
+        Sign-in isn&apos;t open yet. Everything works without an account: your assessment, risk register and
+        company profile are saved in this browser.
+      </p>
+      <Link
+        href="/dashboard"
+        className="mt-8 inline-flex items-center gap-2 rounded-md bg-ink px-4 py-2.5 text-sm font-medium text-paper hover:bg-ink-2"
+      >
+        Open the demo <ArrowRight className="h-4 w-4" />
+      </Link>
+    </div>
+  );
+}
+
+/** Developer setup steps, shown only when running locally with `npm run dev`. */
 function SetupSteps() {
+  if (process.env.NODE_ENV !== "development") return <AccountsComingSoon />;
   return (
     <div>
       <p className="eyebrow">Setup needed</p>

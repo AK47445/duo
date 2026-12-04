@@ -18,6 +18,14 @@ npm run dev
 
 Then open http://localhost:3000.
 
+## Try it with example companies
+
+Settings → **Example companies** has three ready-made businesses (a dental group, a SaaS company and a credit union). Drag one onto the page or click **Load it**, and the dashboard switches to that company. The files live in [`public/examples/`](public/examples) and use the same format as **Export as JSON**, so you can also drop your own export anywhere on the Settings page.
+
+## Light and dark theme
+
+The moon/sun button (sidebar on desktop, top bar on phones, nav on the landing page) switches themes. The choice is saved in the browser. Colors come from the tokens in `app/globals.css`, so use `bg-surface`, `text-ink`, `border-line` and friends instead of hard-coded hex values and both themes stay correct. Printed reports always use the light colors.
+
 ## AI consultant (optional Claude API key)
 
 The AI consultant (chat button on every page) works without any setup in **built-in mode**, answering common questions from your own data.

@@ -120,7 +120,7 @@ export default function ChatPanel({ compact = false }: { compact?: boolean }) {
             <button
               onClick={() => submit()}
               disabled={!input.trim()}
-              className="rounded-lg bg-ink p-2 text-paper hover:bg-black disabled:opacity-30"
+              className="rounded-lg bg-ink p-2 text-paper hover:bg-ink/85 disabled:opacity-30"
               aria-label="Send"
             >
               <ArrowUp className="h-4 w-4" />

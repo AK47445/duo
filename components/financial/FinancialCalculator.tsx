@@ -204,7 +204,7 @@ export default function FinancialCalculator() {
                           type="checkbox"
                           checked={on}
                           onChange={() => toggle(r.id)}
-                          className="h-4 w-4 accent-[#161615]"
+                          className="h-4 w-4 accent-ink"
                           aria-label={`Include: ${r.fix}`}
                         />
                       </td>

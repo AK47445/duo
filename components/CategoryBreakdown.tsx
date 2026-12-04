@@ -1,8 +1,8 @@
 function barColor(score: number) {
   if (score >= 70) return "bg-accent";
-  if (score >= 50) return "bg-[#d9733f]";
-  if (score >= 30) return "bg-[#c08a2c]";
-  return "bg-[#3f7d58]";
+  if (score >= 50) return "bg-high";
+  if (score >= 30) return "bg-warn";
+  return "bg-good";
 }
 
 export default function CategoryBreakdown({ items }: { items: { name: string; score: number }[] }) {

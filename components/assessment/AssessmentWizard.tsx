@@ -182,7 +182,7 @@ export default function AssessmentWizard() {
               <button
                 onClick={() => go(step + 1)}
                 className={`flex items-center gap-2 rounded-lg px-4 py-2 text-sm font-medium ${
-                  domainDone ? "bg-ink text-paper hover:bg-black" : "bg-sunken text-ink-2 hover:bg-line"
+                  domainDone ? "bg-ink text-paper hover:bg-ink/85" : "bg-sunken text-ink-2 hover:bg-line"
                 }`}
               >
                 {step === domains.length - 1 ? "See results" : "Next"} <ArrowRight className="h-4 w-4" />

@@ -38,7 +38,7 @@ export default function ProductTour() {
 
   return (
     <div ref={ref} onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}>
-      <div className="flex gap-1 overflow-x-auto border-b border-black/10" role="tablist">
+      <div className="flex gap-1 overflow-x-auto border-b border-ink/10" role="tablist">
         {slides.map((s, i) => (
           <button
             key={s.id}
@@ -46,7 +46,7 @@ export default function ProductTour() {
             aria-selected={i === active}
             onClick={() => setActive(i)}
             className={`relative shrink-0 px-4 pt-2 pb-3 text-[15px] transition-colors ${
-              i === active ? "text-[#161615]" : "text-black/45 hover:text-black/75"
+              i === active ? "text-ink" : "text-ink/45 hover:text-ink/75"
             }`}
           >
             {s.label}
@@ -54,7 +54,7 @@ export default function ProductTour() {
               {i === active && (
                 <span
                   key={`${active}-${running}`}
-                  className="block h-full origin-left bg-[#d4472b]"
+                  className="block h-full origin-left bg-accent"
                   style={{
                     animation: running ? `grow ${SLIDE_MS}ms linear both` : "none",
                     transform: running ? undefined : "scaleX(1)",
@@ -68,29 +68,29 @@ export default function ProductTour() {
 
       <div className="mt-8 grid items-start gap-8 lg:grid-cols-[1fr_2.4fr]">
         <div key={slide.id} className="animate-rise lg:pt-6">
-          <p className="font-display text-sm font-bold text-[#d4472b] tabular-nums">
+          <p className="font-display text-sm font-bold text-accent tabular-nums">
             {String(active + 1).padStart(2, "0")} / {String(slides.length).padStart(2, "0")}
           </p>
           <h3 className="mt-3 font-display text-3xl font-bold tracking-[-0.03em]">{slide.label}</h3>
-          <p className="mt-3 text-lg leading-relaxed text-black/65">{slide.text}</p>
-          <a href={slide.path} className="mt-6 inline-flex border-b border-black/30 pb-0.5 font-medium hover:border-black">
+          <p className="mt-3 text-lg leading-relaxed text-ink/65">{slide.text}</p>
+          <a href={slide.path} className="mt-6 inline-flex border-b border-ink/30 pb-0.5 font-medium hover:border-ink">
             Open it live →
           </a>
         </div>
 
         {/* Browser frame */}
-        <div className="overflow-hidden rounded-xl border border-black/10 bg-white shadow-[0_40px_80px_-40px_rgba(22,22,21,0.35)]">
-          <div className="flex items-center gap-3 border-b border-black/10 bg-[#f7f6f3] px-4 py-2.5">
+        <div className="overflow-hidden rounded-xl border border-ink/10 bg-surface shadow-[0_40px_80px_-40px_rgb(0_0_0/0.35)]">
+          <div className="flex items-center gap-3 border-b border-ink/10 bg-paper px-4 py-2.5">
             <span className="flex gap-1.5">
-              <span className="h-2.5 w-2.5 rounded-full bg-black/15" />
-              <span className="h-2.5 w-2.5 rounded-full bg-black/15" />
-              <span className="h-2.5 w-2.5 rounded-full bg-black/15" />
+              <span className="h-2.5 w-2.5 rounded-full bg-ink/15" />
+              <span className="h-2.5 w-2.5 rounded-full bg-ink/15" />
+              <span className="h-2.5 w-2.5 rounded-full bg-ink/15" />
             </span>
-            <span className="flex-1 truncate rounded-md bg-white px-3 py-1 text-center text-xs text-black/45">
+            <span className="flex-1 truncate rounded-md bg-surface px-3 py-1 text-center text-xs text-ink/45">
               risklens.ai{slide.path}
             </span>
           </div>
-          <div className="relative aspect-[1440/900] bg-[#f3f2ee]">
+          <div className="relative aspect-[1440/900] bg-paper">
             {slides.map((s, i) => (
               <Image
                 key={s.id}

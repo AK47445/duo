@@ -23,7 +23,7 @@ function useCountUp(to: number, start: boolean, ms = 1400) {
   return n;
 }
 
-const frame = "relative rounded-2xl border border-black/10 bg-white p-7 shadow-[0_30px_60px_-40px_rgba(22,22,21,0.3)]";
+const frame = "relative rounded-2xl border border-ink/10 bg-surface p-7 shadow-[0_30px_60px_-40px_rgb(0_0_0/0.3)]";
 
 export function ScoreVisual() {
   const [ref, inView] = useInView<HTMLDivElement>(0.4);
@@ -33,13 +33,13 @@ export function ScoreVisual() {
   return (
     <div ref={ref} className={`${frame} flex items-center gap-8`}>
       <svg viewBox="0 0 160 160" className="h-40 w-40 shrink-0 -rotate-90">
-        <circle cx="80" cy="80" r={r} fill="none" stroke="#ebeae5" strokeWidth="12" />
+        <circle cx="80" cy="80" r={r} fill="none" stroke="var(--color-sunken)" strokeWidth="12" />
         <circle
           cx="80"
           cy="80"
           r={r}
           fill="none"
-          stroke="#161615"
+          stroke="var(--color-ink)"
           strokeWidth="12"
           strokeLinecap="round"
           strokeDasharray={c}
@@ -47,9 +47,9 @@ export function ScoreVisual() {
         />
       </svg>
       <div>
-        <p className="text-[11px] font-medium tracking-[0.08em] text-black/45 uppercase">Security score</p>
+        <p className="text-[11px] font-medium tracking-[0.08em] text-ink/45 uppercase">Security score</p>
         <p className="mt-1 font-display text-6xl leading-none font-bold tracking-[-0.04em] tabular-nums">{score}</p>
-        <ul className="mt-4 space-y-1.5 text-sm text-black/60">
+        <ul className="mt-4 space-y-1.5 text-sm text-ink/60">
           {["Identity & access 81", "Devices 70", "Cloud & network 58"].map((t, i) => (
             <li
               key={t}
@@ -75,14 +75,14 @@ const heat = [
 ];
 const cellColor = (l: number, i: number) => {
   const s = l * i;
-  return s >= 15 ? "bg-[#d4472b] text-white" : s >= 10 ? "bg-[#e8a089]" : s >= 5 ? "bg-[#f1dcc4]" : "bg-[#e4e6dc]";
+  return s >= 15 ? "bg-accent text-white" : s >= 10 ? "bg-heat-high" : s >= 5 ? "bg-heat-med" : "bg-heat-low";
 };
 
 export function HeatmapVisual() {
   const [ref, inView] = useInView<HTMLDivElement>(0.4);
   return (
     <div ref={ref} className={frame}>
-      <p className="text-[11px] font-medium tracking-[0.08em] text-black/45 uppercase">Risk heatmap</p>
+      <p className="text-[11px] font-medium tracking-[0.08em] text-ink/45 uppercase">Risk heatmap</p>
       <div className="mt-4 grid w-fit grid-cols-5 gap-1.5">
         {heat.map((row, ri) =>
           row.map((count, li) => {
@@ -106,7 +106,7 @@ export function HeatmapVisual() {
           })
         )}
       </div>
-      <p className="mt-3 text-xs text-black/40">Likelihood → · Impact ↑</p>
+      <p className="mt-3 text-xs text-ink/40">Likelihood → · Impact ↑</p>
     </div>
   );
 }
@@ -124,19 +124,19 @@ export function LossVisual() {
   const total = useCountUp(485, inView, 1600);
   return (
     <div ref={ref} className={frame}>
-      <p className="text-[11px] font-medium tracking-[0.08em] text-black/45 uppercase">Expected annual loss</p>
-      <p className="mt-1 font-display text-5xl font-bold tracking-[-0.04em] text-[#d4472b] tabular-nums">${total}K</p>
+      <p className="text-[11px] font-medium tracking-[0.08em] text-ink/45 uppercase">Expected annual loss</p>
+      <p className="mt-1 font-display text-5xl font-bold tracking-[-0.04em] text-accent tabular-nums">${total}K</p>
       <ul className="mt-5 space-y-2.5">
         {losses.map((l, i) => (
           <li key={l.name} className="grid grid-cols-[7.5rem_1fr_3rem] items-center gap-3 text-sm">
-            <span className="text-black/70">{l.name}</span>
-            <span className="h-2 rounded-full bg-[#ebeae5]">
+            <span className="text-ink/70">{l.name}</span>
+            <span className="h-2 rounded-full bg-sunken">
               <span
-                className={`block h-2 origin-left rounded-full bg-[#161615] ${inView ? "animate-grow" : "scale-x-0"}`}
+                className={`block h-2 origin-left rounded-full bg-ink ${inView ? "animate-grow" : "scale-x-0"}`}
                 style={{ width: `${(l.v / 193) * 100}%`, animationDelay: `${200 + i * 120}ms` }}
               />
             </span>
-            <span className="text-right text-xs text-black/45 tabular-nums">${l.v}K</span>
+            <span className="text-right text-xs text-ink/45 tabular-nums">${l.v}K</span>
           </li>
         ))}
       </ul>
@@ -165,22 +165,22 @@ export function ChatVisual() {
 
   return (
     <div ref={ref} className={`${frame} min-h-[268px]`}>
-      <p className="text-[11px] font-medium tracking-[0.08em] text-black/45 uppercase">AI consultant</p>
+      <p className="text-[11px] font-medium tracking-[0.08em] text-ink/45 uppercase">AI consultant</p>
       <div className="mt-4 space-y-2.5 text-sm">
         {chat.slice(0, shown).map((m, i) => (
           <p
             key={i}
             className={`animate-rise max-w-[85%] rounded-2xl px-4 py-2.5 leading-relaxed ${
-              m.from === "user" ? "ml-auto rounded-br-md bg-[#161615] text-[#f3f2ee]" : "rounded-bl-md bg-[#f3f2ee] text-black/80"
+              m.from === "user" ? "ml-auto rounded-br-md bg-ink text-paper" : "rounded-bl-md bg-paper text-ink/80"
             }`}
           >
             {m.text}
           </p>
         ))}
         {shown > chat.length - 1 && (
-          <span className="flex w-fit gap-1 rounded-2xl rounded-bl-md bg-[#f3f2ee] px-4 py-3.5">
+          <span className="flex w-fit gap-1 rounded-2xl rounded-bl-md bg-paper px-4 py-3.5">
             {[0, 1, 2].map((d) => (
-              <span key={d} className="animate-blink h-1.5 w-1.5 rounded-full bg-black/50" style={{ animationDelay: `${d * 180}ms` }} />
+              <span key={d} className="animate-blink h-1.5 w-1.5 rounded-full bg-ink/50" style={{ animationDelay: `${d * 180}ms` }} />
             ))}
           </span>
         )}

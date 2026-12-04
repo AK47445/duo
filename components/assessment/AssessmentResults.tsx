@@ -4,23 +4,23 @@ import { Pencil, RotateCcw, AlertTriangle } from "lucide-react";
 import { scoreAssessment, answerOptions, type Answers, type Rating } from "@/lib/assessment";
 
 const ratingStyle: Record<Rating, { text: string; ring: string; label: string }> = {
-  Low: { text: "text-emerald-700", ring: "#3f7d58", label: "Low risk" },
-  Moderate: { text: "text-yellow-700", ring: "#c08a2c", label: "Moderate risk" },
-  High: { text: "text-orange-700", ring: "#d9733f", label: "High risk" },
-  Critical: { text: "text-red-700", ring: "#d4472b", label: "Critical risk" },
+  Low: { text: "text-emerald-700", ring: "var(--color-good)", label: "Low risk" },
+  Moderate: { text: "text-yellow-700", ring: "var(--color-warn)", label: "Moderate risk" },
+  High: { text: "text-orange-700", ring: "var(--color-high)", label: "High risk" },
+  Critical: { text: "text-red-700", ring: "var(--color-accent)", label: "Critical risk" },
 };
 
 function exposureColor(e: number) {
   if (e >= 70) return "bg-accent";
-  if (e >= 50) return "bg-[#d9733f]";
-  if (e >= 30) return "bg-[#c08a2c]";
-  return "bg-[#3f7d58]";
+  if (e >= 50) return "bg-high";
+  if (e >= 30) return "bg-warn";
+  return "bg-good";
 }
 
 function scoreColor(s: number) {
-  if (s >= 85) return "bg-[#3f7d58]";
-  if (s >= 70) return "bg-[#c08a2c]";
-  if (s >= 50) return "bg-[#d9733f]";
+  if (s >= 85) return "bg-good";
+  if (s >= 70) return "bg-warn";
+  if (s >= 50) return "bg-high";
   return "bg-accent";
 }
 
@@ -64,7 +64,7 @@ export default function AssessmentResults({
           <p className="text-sm text-muted">Security score</p>
           <div className="relative mt-3 h-40 w-40">
           <svg viewBox="0 0 120 120" className="h-40 w-40 -rotate-90">
-            <circle cx="60" cy="60" r="52" fill="none" stroke="#ebeae5" strokeWidth="10" />
+            <circle cx="60" cy="60" r="52" fill="none" stroke="var(--color-sunken)" strokeWidth="10" />
             <circle
               cx="60"
               cy="60"

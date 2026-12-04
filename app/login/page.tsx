@@ -32,14 +32,14 @@ export default function LoginPage() {
           ].map(([name, v], i) => (
             <div
               key={name}
-              className="animate-rise rounded-lg border border-white/10 bg-white/[0.04] px-4 py-3"
+              className="animate-rise rounded-lg border border-paper/10 bg-paper/[0.04] px-4 py-3"
               style={{ animationDelay: `${i * 120}ms` }}
             >
               <div className="flex justify-between text-xs text-paper/70">
                 <span>{name}</span>
                 <span className="tabular-nums">{v}</span>
               </div>
-              <div className="mt-2 h-1 rounded-full bg-white/10">
+              <div className="mt-2 h-1 rounded-full bg-paper/10">
                 <div
                   className="animate-grow h-1 origin-left rounded-full bg-accent"
                   style={{ width: `${v}%`, animationDelay: `${300 + i * 120}ms` }}
