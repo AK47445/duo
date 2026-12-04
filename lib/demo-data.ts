@@ -83,7 +83,7 @@ export function riskLevel(likelihood: number, impact: number) {
 }
 
 export const navItems = [
-  { href: "/", label: "Overview" },
+  { href: "/dashboard", label: "Overview" },
   { href: "/assessment", label: "Risk Assessment" },
   { href: "/register", label: "Risk Register" },
   { href: "/financial", label: "Financial Exposure" },

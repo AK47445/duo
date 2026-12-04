@@ -2,7 +2,7 @@ import { notFound } from "next/navigation";
 import { Construction } from "lucide-react";
 import { navItems } from "@/lib/demo-data";
 
-const sections = navItems.filter((n) => n.href !== "/");
+const sections = navItems.filter((n) => n.href !== "/dashboard");
 
 export function generateStaticParams() {
   return sections.map((n) => ({ section: n.href.slice(1) }));

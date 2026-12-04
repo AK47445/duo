@@ -39,7 +39,7 @@ export default function Sidebar() {
         collapsed ? "w-[68px]" : "w-60"
       }`}
     >
-      <div className="flex h-16 items-center gap-2 px-4">
+      <Link href="/" className="flex h-16 items-center gap-2 px-4" title="Back to home">
         <ShieldHalf className="h-7 w-7 shrink-0 text-cyan-400" />
         {!collapsed && (
           <div className="leading-tight">
@@ -47,12 +47,12 @@ export default function Sidebar() {
             <p className="text-[11px] text-slate-400">Cyber risk management</p>
           </div>
         )}
-      </div>
+      </Link>
 
       <nav className="flex-1 space-y-1 px-2 py-4">
         {navItems.map((item, i) => {
           const Icon = icons[i];
-          const active = item.href === "/" ? pathname === "/" : pathname.startsWith(item.href);
+          const active = pathname.startsWith(item.href);
           return (
             <Link
               key={item.href}

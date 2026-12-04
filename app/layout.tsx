@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
-import Sidebar from "@/components/Sidebar";
+import { Geist, Geist_Mono, Bricolage_Grotesque, Instrument_Sans } from "next/font/google";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -13,18 +12,28 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
+const display = Bricolage_Grotesque({
+  variable: "--font-bricolage",
+  subsets: ["latin"],
+});
+
+const body = Instrument_Sans({
+  variable: "--font-instrument",
+  subsets: ["latin"],
+});
+
 export const metadata: Metadata = {
   title: "RiskLens AI — Cyber Risk Management",
-  description: "Cybersecurity risk assessment dashboard (demo data).",
+  description: "Cybersecurity risk assessment dashboard by Manvir Saini and Ayan Khan (demo data).",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
-      <body className="flex min-h-screen font-sans">
-        <Sidebar />
-        <main className="min-w-0 flex-1">{children}</main>
-      </body>
+    <html
+      lang="en"
+      className={`${geistSans.variable} ${geistMono.variable} ${display.variable} ${body.variable} antialiased`}
+    >
+      <body className="min-h-screen">{children}</body>
     </html>
   );
 }
