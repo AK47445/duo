@@ -1,7 +1,9 @@
 "use client";
 
 import { useState } from "react";
-import { risks, riskLevel } from "@/lib/demo-data";
+import { riskLevel } from "@/lib/demo-data";
+
+type HeatmapRisk = { id: string; title: string; likelihood: number; impact: number; owner: string };
 
 const levelStyle: Record<string, string> = {
   Critical: "bg-red-500/70 hover:bg-red-500/90",
@@ -10,7 +12,7 @@ const levelStyle: Record<string, string> = {
   Low: "bg-emerald-500/35 hover:bg-emerald-500/55",
 };
 
-export default function RiskHeatmap() {
+export default function RiskHeatmap({ risks, stacked = false }: { risks: HeatmapRisk[]; stacked?: boolean }) {
   const [selected, setSelected] = useState<{ l: number; i: number } | null>(null);
   const rows = [5, 4, 3, 2, 1]; // impact, top to bottom
   const cols = [1, 2, 3, 4, 5]; // likelihood
@@ -19,10 +21,10 @@ export default function RiskHeatmap() {
   const shown = selected ? inCell(selected.l, selected.i) : [];
 
   return (
-    <div className="flex flex-col gap-5 lg:flex-row">
+    <div className={`flex flex-col gap-5 ${stacked ? "" : "lg:flex-row"}`}>
       <div className="flex gap-2">
         <div className="flex items-center">
-          <span className="-rotate-90 whitespace-nowrap text-xs text-slate-500">Impact →</span>
+          <span className="rotate-180 whitespace-nowrap text-xs text-slate-500 [writing-mode:vertical-rl]">Impact →</span>
         </div>
         <div>
           <div className="grid grid-cols-5 gap-1.5">

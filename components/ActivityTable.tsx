@@ -1,4 +1,4 @@
-import { recentActivity } from "@/lib/demo-data";
+import type { Activity } from "@/lib/demo-data";
 
 const statusStyle = {
   Resolved: "bg-emerald-500/15 text-emerald-300",
@@ -6,7 +6,8 @@ const statusStyle = {
   Open: "bg-red-500/15 text-red-300",
 };
 
-export default function ActivityTable() {
+export default function ActivityTable({ items }: { items: Activity[] }) {
+  const recentActivity = items.slice(0, 8);
   return (
     <div className="overflow-x-auto">
       <table className="w-full text-left text-sm">
@@ -19,8 +20,8 @@ export default function ActivityTable() {
           </tr>
         </thead>
         <tbody className="divide-y divide-white/5">
-          {recentActivity.map((a) => (
-            <tr key={a.date + a.event}>
+          {recentActivity.map((a, i) => (
+            <tr key={`${i}-${a.date}-${a.event}`}>
               <td className="py-3 pr-4 whitespace-nowrap tabular-nums text-slate-400">{a.date}</td>
               <td className="py-3 pr-4 text-slate-200">{a.event}</td>
               <td className="py-3 pr-4 text-slate-400">{a.category}</td>
