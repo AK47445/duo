@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ArrowUpRight, ShieldHalf, Gauge, Grid3x3, DollarSign, Bot } from "lucide-react";
 import { team } from "@/lib/team";
-import { kpis, riskCategories } from "@/lib/demo-data";
+import { company, kpis, riskCategories } from "@/lib/demo-data";
 
 const features = [
   {
@@ -22,7 +22,7 @@ const features = [
   {
     icon: Bot,
     title: "AI consultant",
-    text: "Plain-English explanations and remediation steps for each risk. Coming in a later phase.",
+    text: "Plain-English explanations and remediation steps for each risk, available on every screen.",
   },
 ];
 
@@ -98,45 +98,67 @@ export default function Home() {
           </div>
           <p className="mt-6 inline-flex items-center gap-2 rounded-full border border-black/10 bg-white px-3.5 py-1.5 text-sm">
             <span className="h-2 w-2 rounded-full bg-emerald-500" />
-            Phase 1 live: dashboard &amp; risk heatmap
+            Live: assessment, financials, register, compliance &amp; reports
           </p>
         </div>
 
         {/* Preview card */}
-        <Link
-          href="/dashboard"
-          className="group block rounded-2xl bg-[#0d182d] p-6 text-slate-200 shadow-2xl shadow-black/20 transition-transform hover:-translate-y-1"
-        >
-          <div className="flex items-center justify-between">
-            <p className="text-sm text-slate-400">Security score</p>
-            <span className="rounded-full bg-amber-400/15 px-2.5 py-0.5 text-xs text-amber-300">Demo data</span>
+        <Link href="/dashboard" className="group relative block">
+          {/* Second sheet behind, like a report on a desk */}
+          <div className="absolute inset-0 translate-x-3 translate-y-3 rotate-[1.5deg] rounded-xl border border-black/10 bg-[#ebeae5]" />
+          <div className="relative rounded-xl border border-black/10 bg-white shadow-[0_24px_48px_-24px_rgba(22,22,21,0.25)] transition-transform duration-300 group-hover:-translate-y-1 group-hover:-rotate-[0.5deg]">
+            <div className="flex items-center justify-between border-b border-black/10 px-6 py-3.5 text-xs">
+              <span className="font-medium tracking-[0.08em] text-black/45 uppercase">{company.name}</span>
+              <span className="rounded-full border border-black/10 px-2 py-0.5 text-black/50">Demo</span>
+            </div>
+
+            <div className="grid grid-cols-2 border-b border-black/10">
+              <div className="px-6 py-5">
+                <p className="text-[11px] font-medium tracking-[0.08em] text-black/45 uppercase">Security score</p>
+                <p className="mt-2 font-display text-6xl leading-none font-bold tracking-[-0.04em] tabular-nums">
+                  {kpis.securityScore}
+                  <span className="ml-1 text-xl font-semibold tracking-normal text-black/35">/100</span>
+                </p>
+              </div>
+              <div className="border-l border-black/10 px-6 py-5">
+                <p className="text-[11px] font-medium tracking-[0.08em] text-black/45 uppercase">Annual exposure</p>
+                <p className="mt-2 font-display text-[2.6rem] leading-none font-bold tracking-[-0.04em] text-[#d4472b] tabular-nums">
+                  ${Math.round(kpis.annualExposure / 1000)}K
+                </p>
+                <p className="mt-2 text-xs text-black/45">expected loss per year</p>
+              </div>
+            </div>
+
+            <div className="px-6 py-5">
+              <p className="mb-3 text-[11px] font-medium tracking-[0.08em] text-black/45 uppercase">Most exposed to</p>
+              <ul className="space-y-3">
+                {riskCategories.slice(0, 4).map((c, i) => (
+                  <li key={c.name} className="grid grid-cols-[1.25rem_7.5rem_1fr_2rem] items-center gap-3 text-sm">
+                    <span className="font-display text-xs font-bold text-black/30">{i + 1}</span>
+                    <span>{c.name}</span>
+                    <span className="h-1 rounded-full bg-[#ebeae5]">
+                      <span
+                        className="block h-1 rounded-full"
+                        style={{
+                          width: `${c.score}%`,
+                          background: c.score >= 80 ? "#d4472b" : c.score >= 60 ? "#d9733f" : "#161615",
+                        }}
+                      />
+                    </span>
+                    <span className="text-right text-xs text-black/45 tabular-nums">{c.score}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div className="flex items-center justify-between border-t border-black/10 px-6 py-3.5 text-sm">
+              <span className="text-black/45">Live demo dashboard</span>
+              <span className="inline-flex items-center gap-1 font-medium">
+                Open
+                <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+              </span>
+            </div>
           </div>
-          <p className="mt-2 text-5xl font-semibold text-white tabular-nums">
-            {kpis.securityScore}
-            <span className="text-2xl text-slate-500">/100</span>
-          </p>
-          <p className="text-sm text-slate-400">
-            ${kpis.annualExposure.toLocaleString("en-US")} estimated annual exposure
-          </p>
-          <ul className="mt-6 space-y-3">
-            {riskCategories.slice(0, 4).map((c) => (
-              <li key={c.name}>
-                <div className="mb-1 flex justify-between text-xs">
-                  <span>{c.name}</span>
-                  <span className="text-slate-500 tabular-nums">{c.score}</span>
-                </div>
-                <div className="h-1.5 rounded-full bg-white/10">
-                  <div
-                    className={`h-1.5 rounded-full ${c.score >= 80 ? "bg-red-500" : c.score >= 60 ? "bg-amber-500" : "bg-emerald-500"}`}
-                    style={{ width: `${c.score}%` }}
-                  />
-                </div>
-              </li>
-            ))}
-          </ul>
-          <p className="mt-6 inline-flex items-center gap-1 text-sm text-cyan-300 group-hover:underline">
-            Open dashboard <ArrowUpRight className="h-4 w-4" />
-          </p>
         </Link>
       </section>
 

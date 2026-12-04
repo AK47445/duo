@@ -35,7 +35,7 @@ export default function Sidebar() {
 
   return (
     <aside
-      className={`sticky top-0 flex h-screen shrink-0 flex-col border-r border-line bg-paper transition-[width] duration-200 ${
+      className={`sticky top-0 flex h-screen shrink-0 flex-col border-r border-line bg-paper transition-[width] duration-200 print:hidden ${
         collapsed ? "w-[68px]" : "w-60"
       }`}
     >

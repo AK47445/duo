@@ -22,7 +22,7 @@ export default function ConsultantWidget() {
   if (pathname.startsWith("/consultant")) return null;
 
   return (
-    <div className="fixed right-5 bottom-5 z-40 flex flex-col items-end gap-3">
+    <div className="fixed right-5 bottom-5 z-40 flex flex-col items-end gap-3 print:hidden">
       {open && (
         <div
           className="flex h-[min(600px,calc(100vh-7rem))] w-[min(400px,calc(100vw-2.5rem))] flex-col overflow-hidden rounded-2xl border border-line bg-surface font-body shadow-xl shadow-black/10"
