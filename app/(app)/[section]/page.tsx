@@ -2,7 +2,9 @@ import { notFound } from "next/navigation";
 import { Construction } from "lucide-react";
 import { navItems } from "@/lib/demo-data";
 
-const sections = navItems.filter((n) => n.href !== "/dashboard");
+// Sections that have their own page folder are excluded here.
+const built = ["/dashboard", "/assessment"];
+const sections = navItems.filter((n) => !built.includes(n.href));
 
 export function generateStaticParams() {
   return sections.map((n) => ({ section: n.href.slice(1) }));
