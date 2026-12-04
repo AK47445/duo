@@ -123,12 +123,12 @@ export default function SettingsPanel() {
       if (v !== null) data[k] = v;
     }
     const blob = new Blob(
-      [JSON.stringify({ app: "risklens-ai", exportedAt: new Date().toISOString(), data }, null, 2)],
+      [JSON.stringify({ app: "breachmeter", exportedAt: new Date().toISOString(), data }, null, 2)],
       { type: "application/json" }
     );
     const a = document.createElement("a");
     a.href = URL.createObjectURL(blob);
-    a.download = `risklens-data-${new Date().toLocaleDateString("en-CA")}.json`;
+    a.download = `breachmeter-data-${new Date().toLocaleDateString("en-CA")}.json`;
     a.click();
     URL.revokeObjectURL(a.href);
   }
@@ -149,7 +149,7 @@ export default function SettingsPanel() {
   }
 
   function deleteAll() {
-    if (!window.confirm("Delete all RiskLens data in this browser? Assessment, history, register, profile and chat. This can't be undone."))
+    if (!window.confirm("Delete all Breachmeter data in this browser? Assessment, history, register, profile and chat. This can't be undone."))
       return;
     for (const k of EXPORT_KEYS) localStorage.removeItem(k);
     consultant.clear();
@@ -366,7 +366,7 @@ export default function SettingsPanel() {
       <div id="examples" className="scroll-mt-6">
         <Section
           title="Example companies"
-          text="Drag one onto the page, or click Load it, to see RiskLens with a different business. Your own exported files can be dropped here too."
+          text="Drag one onto the page, or click Load it, to see Breachmeter with a different business. Your own exported files can be dropped here too."
         >
           <ExampleCompanies onLoad={importText} />
           <p className="mt-3 text-xs text-faint">
@@ -394,7 +394,7 @@ export default function SettingsPanel() {
       </section>
 
       <p className="pt-2 text-center text-xs text-faint">
-        RiskLens AI · built by{" "}
+        Breachmeter · built by{" "}
         {team.map((p, i) => (
           <span key={p.name}>
             {i > 0 && " and "}

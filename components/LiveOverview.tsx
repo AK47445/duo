@@ -64,7 +64,7 @@ export default function LiveOverview() {
         </div>
         <div className="flex flex-wrap items-center gap-2 text-xs">
           <button
-            onClick={() => window.dispatchEvent(new Event("risklens:tour"))}
+            onClick={() => window.dispatchEvent(new Event("breachmeter:tour"))}
             className="rounded-full border border-line px-3 py-1 text-muted hover:border-ink hover:text-ink"
           >
             Take the tour

@@ -2,14 +2,14 @@ import Link from "next/link";
 import { ShieldHalf } from "lucide-react";
 import LoginForm from "@/components/auth/LoginForm";
 
-export const metadata = { title: "Sign in · RiskLens AI" };
+export const metadata = { title: "Sign in · Breachmeter" };
 
 export default function LoginPage() {
   return (
     <div className="grid min-h-screen bg-paper font-body text-ink lg:grid-cols-2">
       <div className="flex flex-col px-6 py-8 sm:px-12">
         <Link href="/" className="flex items-center gap-2 font-display text-lg font-bold">
-          <ShieldHalf className="h-5 w-5" /> RiskLens AI
+          <ShieldHalf className="h-5 w-5" /> Breachmeter
         </Link>
         <div className="mx-auto flex w-full max-w-sm flex-1 flex-col justify-center py-12">
           <LoginForm />

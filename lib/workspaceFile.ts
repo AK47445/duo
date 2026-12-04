@@ -6,7 +6,7 @@ import { ASSESSMENT_KEY, HISTORY_KEY, PROFILE_KEY, readSavedAnswers } from "./st
 export const WORKSPACE_KEYS = [ASSESSMENT_KEY, HISTORY_KEY, PROFILE_KEY, REGISTER_KEY, ACTIVITY_KEY];
 
 /**
- * Loads a RiskLens export (or one of the example companies) into this browser.
+ * Loads a Breachmeter export (or one of the example companies) into this browser.
  * Asks before replacing anything the person entered themselves. Returns an error message, or null when loaded.
  */
 export function loadWorkspaceFile(text: string, fileName: string): string | null {
@@ -16,7 +16,8 @@ export function loadWorkspaceFile(text: string, fileName: string): string | null
   } catch {
     return `${fileName} isn't a valid JSON file`;
   }
-  if (parsed.app !== "risklens-ai" || !parsed.data) return `${fileName} isn't a RiskLens export`;
+  // "risklens-ai" files were exported before the rename and still load.
+  if ((parsed.app !== "breachmeter" && parsed.app !== "risklens-ai") || !parsed.data) return `${fileName} isn't a Breachmeter export`;
   const entries = Object.entries(parsed.data).filter(([k]) => WORKSPACE_KEYS.includes(k));
   if (!entries.length) return `${fileName} has nothing to load`;
 

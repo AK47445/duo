@@ -34,7 +34,7 @@ export default function ConsultantWidget() {
               <Bot className="h-5 w-5 text-ink" />
               <div className="leading-tight">
                 <p className="text-sm font-medium text-ink">AI Consultant</p>
-                <p className="text-[11px] text-faint">RiskLens AI</p>
+                <p className="text-[11px] text-faint">Breachmeter</p>
               </div>
             </div>
             <div className="flex gap-1">

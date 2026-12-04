@@ -1,6 +1,7 @@
 // Browser-only persistence for the demo (no database yet).
 import { allQuestions, type Answers } from "./assessment";
 
+// Storage keys keep the old "risklens." prefix so data saved before the rename still loads.
 export const ASSESSMENT_KEY = "risklens.assessment.v1";
 export const PROFILE_KEY = "risklens.profile.v1";
 export const HISTORY_KEY = "risklens.history.v1";

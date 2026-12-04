@@ -10,7 +10,7 @@ import { useAuth } from "./AuthProvider";
 type Mode = "signin" | "signup" | "reset";
 
 const titles: Record<Mode, [string, string]> = {
-  signin: ["Welcome back", "Sign in to sync your RiskLens data."],
+  signin: ["Welcome back", "Sign in to sync your Breachmeter data."],
   signup: ["Create an account", "Free. Your demo data comes with you."],
   reset: ["Reset your password", "We'll email you a link to choose a new one."],
 };
@@ -152,7 +152,7 @@ export default function LoginForm() {
       <p className="mt-6 text-sm text-muted">
         {mode === "signin" ? (
           <>
-            New to RiskLens?{" "}
+            New to Breachmeter?{" "}
             <button onClick={() => switchTo("signup")} className="text-ink underline-offset-2 hover:underline">
               Create an account
             </button>

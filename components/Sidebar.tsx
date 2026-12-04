@@ -98,7 +98,7 @@ export default function Sidebar() {
         </button>
         <Link href="/" className="flex items-center gap-2" title="Back to home">
           <ShieldHalf className="h-5 w-5 text-ink" />
-          <span className="font-display text-base font-bold tracking-[-0.02em] text-ink">RiskLens AI</span>
+          <span className="font-display text-base font-bold tracking-[-0.02em] text-ink">Breachmeter</span>
         </Link>
         {current && <span className="truncate text-sm text-faint">/ {current.label}</span>}
         <ThemeToggle className="ml-auto p-2" />
@@ -110,7 +110,7 @@ export default function Sidebar() {
           <div id="mobile-nav" className="absolute inset-y-0 left-0 flex w-72 max-w-[85vw] flex-col border-r border-line bg-paper shadow-xl">
             <div className="flex h-14 items-center justify-between border-b border-line px-5">
               <span className="flex items-center gap-2 font-display text-lg font-bold tracking-[-0.02em] text-ink">
-                <ShieldHalf className="h-5 w-5" /> RiskLens AI
+                <ShieldHalf className="h-5 w-5" /> Breachmeter
               </span>
               <button onClick={() => setMenuOpen(false)} className="rounded-md p-1.5 text-muted hover:bg-sunken" aria-label="Close menu">
                 <X className="h-5 w-5" />
@@ -134,7 +134,7 @@ export default function Sidebar() {
       >
         <Link href="/" className="flex h-16 items-center gap-2 border-b border-line px-5" title="Back to home">
           <ShieldHalf className="h-5 w-5 shrink-0 text-ink" />
-          {!collapsed && <span className="font-display text-lg font-bold tracking-[-0.02em] text-ink">RiskLens AI</span>}
+          {!collapsed && <span className="font-display text-lg font-bold tracking-[-0.02em] text-ink">Breachmeter</span>}
         </Link>
 
         {!collapsed && <p className="eyebrow px-5 pt-6 pb-1">Workspace</p>}

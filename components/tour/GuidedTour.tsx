@@ -76,7 +76,7 @@ export default function GuidedTour() {
       setOpen(true);
       setPrompt(false);
     };
-    window.addEventListener("risklens:tour", start);
+    window.addEventListener("breachmeter:tour", start);
     let t: ReturnType<typeof setTimeout> | undefined;
     if (params.get("tour")) t = setTimeout(start, 400);
     else {
@@ -87,7 +87,7 @@ export default function GuidedTour() {
       if (!done) t = setTimeout(() => setPrompt(true), 1200);
     }
     return () => {
-      window.removeEventListener("risklens:tour", start);
+      window.removeEventListener("breachmeter:tour", start);
       if (t) clearTimeout(t);
     };
   }, [params]);

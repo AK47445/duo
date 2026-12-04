@@ -11,7 +11,7 @@ import {
   Settings,
 } from "lucide-react";
 
-export const metadata = { title: "How to use · RiskLens AI" };
+export const metadata = { title: "How to use · Breachmeter" };
 
 const pages = [
   {
@@ -95,9 +95,9 @@ export default function GuidePage() {
   return (
     <div className="mx-auto max-w-5xl space-y-10 p-6 lg:p-8">
       <header>
-        <h1 className="page-title">How to use RiskLens</h1>
+        <h1 className="page-title">How to use Breachmeter</h1>
         <p className="mt-3 max-w-2xl text-lg leading-relaxed text-muted">
-          RiskLens shows a business where it&apos;s exposed to cyber attacks, what that could cost each year, and
+          Breachmeter shows a business where it&apos;s exposed to cyber attacks, what that could cost each year, and
           which fixes are worth the money. Everything starts with a demo company, so you can look around before
           answering anything.
         </p>

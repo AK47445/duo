@@ -84,7 +84,7 @@ export default function Home() {
         <nav className="mx-auto flex h-16 max-w-6xl items-center justify-between px-6">
           <Link href="/" className="flex items-center gap-2 font-display text-lg font-bold whitespace-nowrap">
             <ShieldHalf className="h-5 w-5" />
-            RiskLens AI
+            Breachmeter
           </Link>
           <div className="flex items-center gap-1 text-[15px] sm:gap-2">
             <a href="#product" className="hidden px-3 py-1.5 text-ink/60 hover:text-ink md:block">
@@ -129,9 +129,9 @@ export default function Home() {
             Cyber risk, made clear
           </p>
           <h1 className="animate-rise mt-5 font-display [animation-delay:100ms] text-7xl leading-[0.9] font-extrabold tracking-[-0.04em] sm:text-8xl lg:text-[8.5rem]">
-            RiskLens
+            Breach
             <br />
-            AI
+            meter
           </h1>
           <p className="animate-rise mt-8 max-w-xl text-lg [animation-delay:200ms] leading-relaxed text-ink/65">
             A cybersecurity risk platform that shows a business where it&apos;s exposed, what that exposure could
@@ -220,7 +220,7 @@ export default function Home() {
       </section>
 
       {/* Coverage marquee */}
-      <div className="overflow-hidden border-y border-ink/10 bg-surface py-4" aria-label="What RiskLens covers">
+      <div className="overflow-hidden border-y border-ink/10 bg-surface py-4" aria-label="What Breachmeter covers">
         <div className="animate-marquee flex w-max gap-10 pr-10 hover:[animation-play-state:paused]">
           {[...marquee, ...marquee].map((m, i) => (
             <span key={i} className="flex items-center gap-10 text-[15px] whitespace-nowrap text-ink/55" aria-hidden={i >= marquee.length}>
@@ -237,7 +237,7 @@ export default function Home() {
           <h2 className="font-display text-4xl font-bold tracking-[-0.03em] sm:text-5xl">What it does</h2>
           <p className="mt-5 max-w-2xl text-xl leading-relaxed text-ink/75">
             Most small and mid-size companies know they have security gaps. Few can say which ones matter or what
-            they&apos;d cost. RiskLens answers both.
+            they&apos;d cost. Breachmeter answers both.
           </p>
           <Reveal className="mt-14">
             <ProductTour />

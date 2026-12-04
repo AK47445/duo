@@ -1,9 +1,9 @@
-# RiskLens AI
+# Breachmeter
 
 A cybersecurity risk management dashboard: security score, financial exposure, a 5×5 risk heatmap, and risk tracking for a business.
 
 > All data is simulated for a fictional company (Halcyon Freight Co.). Nothing here is a real scan, audit, or certification.
-> "RiskLens AI" is a working name and will be replaced with an original brand before public marketing.
+> Breachmeter was called RiskLens AI while it was being built. It was renamed because RiskLens is already a cyber risk quantification company (now part of SAFE). Saved browser data still uses the old `risklens.` storage keys so nothing is lost.
 
 ## Tech stack
 

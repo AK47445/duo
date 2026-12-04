@@ -106,7 +106,7 @@ export default function ProductTour() {
                 <Image
                   key={`${s.id}-${v.cls}`}
                   src={v.src}
-                  alt={`RiskLens ${s.label} screen`}
+                  alt={`Breachmeter ${s.label} screen`}
                   placeholder="blur"
                   sizes="(min-width: 1024px) 760px, 100vw"
                   className={`absolute inset-0 h-full w-full object-cover object-top transition-[opacity,transform] duration-700 ${v.cls} ${

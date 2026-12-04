@@ -1,7 +1,7 @@
--- RiskLens AI database schema.
+-- Breachmeter database schema.
 -- Run once in the Supabase dashboard: SQL Editor -> New query -> paste -> Run.
 
--- One row per user holding their saved RiskLens data
+-- One row per user holding their saved Breachmeter data
 -- (assessment answers, score history, company profile, risk register, activity log).
 create table if not exists public.workspaces (
   user_id    uuid primary key references auth.users (id) on delete cascade,

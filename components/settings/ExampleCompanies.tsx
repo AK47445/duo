@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Download, FileJson, Move } from "lucide-react";
 
-const DRAG_TYPE = "application/x-risklens-example";
+const DRAG_TYPE = "application/x-breachmeter-example";
 
 export const examples = [
   {

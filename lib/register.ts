@@ -8,6 +8,7 @@ import { risks as sampleRisks, recentActivity as sampleActivity, type Activity }
 import { domains, scoreAssessment, type Answers, type Threat, threats } from "./assessment";
 import { readJson } from "./storage";
 
+// Storage keys keep the old "risklens." prefix so data saved before the rename still loads.
 export const REGISTER_KEY = "risklens.register.v1";
 export const ACTIVITY_KEY = "risklens.activity.v1";
 
