@@ -5,12 +5,17 @@
 import { allQuestions, scoreAssessment, type Answers, type Threat } from "./assessment";
 
 export type CompanyProfile = {
+  name: string;
   annualRevenue: number;
   employees: number;
   sensitiveRecords: number;
 };
 
+/** The numeric fields that drive the loss model. */
+export type NumericProfileKey = Exclude<keyof CompanyProfile, "name">;
+
 export const defaultProfile: CompanyProfile = {
+  name: "Halcyon Freight Co.",
   annualRevenue: 40_000_000,
   employees: 420,
   sensitiveRecords: 150_000,

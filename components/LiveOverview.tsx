@@ -8,7 +8,7 @@ import ScoreTrendChart, { type TrendPoint } from "@/components/ScoreTrendChart";
 import CategoryBreakdown from "@/components/CategoryBreakdown";
 import { allQuestions, scoreAssessment } from "@/lib/assessment";
 import { expectedLosses, fixRois } from "@/lib/financial";
-import { company, scoreTrend } from "@/lib/demo-data";
+import { scoreTrend } from "@/lib/demo-data";
 import { useSavedData } from "@/lib/useSavedData";
 
 const compact = new Intl.NumberFormat("en-US", {
@@ -48,7 +48,7 @@ export default function LiveOverview() {
         <div>
           <h1 className="page-title">Security overview</h1>
           <p className="mt-1 text-sm text-muted">
-            {company.name} · {profile.employees.toLocaleString("en-US")} employees ·{" "}
+            {profile.name} · {profile.employees.toLocaleString("en-US")} employees ·{" "}
             {compact.format(profile.annualRevenue)} revenue
           </p>
         </div>

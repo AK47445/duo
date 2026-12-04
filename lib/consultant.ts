@@ -34,7 +34,7 @@ export function buildContext(
   const r = scoreAssessment(answers);
   const losses = expectedLosses(answers, profile);
   return {
-    company: { name: companyName, ...profile },
+    company: { ...profile, name: companyName },
     usingDemoAnswers: usingDemo,
     score: r.score,
     rating: r.rating,

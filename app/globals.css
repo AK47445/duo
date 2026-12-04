@@ -44,6 +44,10 @@ body {
     @apply font-display text-lg font-semibold tracking-[-0.01em] text-ink;
   }
 
+  .input {
+    @apply w-full rounded-md border border-line-strong bg-surface px-3 py-2 text-sm text-ink outline-none focus:border-ink focus:ring-2 focus:ring-ink/10;
+  }
+
   /* Printable report */
   .report-section {
     @apply mt-10 break-inside-avoid-page;

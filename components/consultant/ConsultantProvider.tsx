@@ -3,7 +3,6 @@
 import { createContext, useCallback, useContext, useEffect, useRef, useState } from "react";
 import { demoAnswers } from "@/lib/assessment";
 import { buildContext } from "@/lib/consultant";
-import { company } from "@/lib/demo-data";
 import { defaultProfile, type CompanyProfile } from "@/lib/financial";
 import { REGISTER_KEY, sampleRegister, type RegisterRisk } from "@/lib/register";
 import { PROFILE_KEY, readJson, readSavedAnswers } from "@/lib/storage";
@@ -37,7 +36,7 @@ function currentContext() {
   const saved = readSavedAnswers();
   const profile = { ...defaultProfile, ...(readJson<CompanyProfile>(PROFILE_KEY) ?? {}) };
   const register = readJson<RegisterRisk[]>(REGISTER_KEY) ?? sampleRegister();
-  return buildContext(company.name, saved ?? demoAnswers, !saved, profile, register);
+  return buildContext(profile.name, saved ?? demoAnswers, !saved, profile, register);
 }
 
 export default function ConsultantProvider({ children }: { children: React.ReactNode }) {

@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import { Info, TrendingDown, DollarSign, AlertTriangle, PiggyBank } from "lucide-react";
-import { expectedLosses, fixRois, lossAfterFixes, threatModels, type CompanyProfile } from "@/lib/financial";
+import { expectedLosses, fixRois, lossAfterFixes, threatModels, type NumericProfileKey } from "@/lib/financial";
 import { useSavedData } from "@/lib/useSavedData";
 import KpiCard from "@/components/KpiCard";
 
@@ -22,7 +22,7 @@ const multiple = (reduction: number, cost: number) => {
   return `${m >= 10 ? Math.round(m) : m.toFixed(1)}×`;
 };
 
-const fields: { key: keyof CompanyProfile; label: string; prefix?: string; step: number }[] = [
+const fields: { key: NumericProfileKey; label: string; prefix?: string; step: number }[] = [
   { key: "annualRevenue", label: "Annual revenue", prefix: "$", step: 1_000_000 },
   { key: "employees", label: "Employees", step: 10 },
   { key: "sensitiveRecords", label: "Sensitive records held", step: 10_000 },
@@ -47,7 +47,7 @@ export default function FinancialCalculator() {
       return cur.includes(id) ? cur.filter((x) => x !== id) : [...cur, id];
     });
 
-  const setField = (key: keyof CompanyProfile, value: string) => {
+  const setField = (key: NumericProfileKey, value: string) => {
     const n = Math.max(0, Number(value) || 0);
     setProfile((p) => ({ ...p, [key]: n }));
   };

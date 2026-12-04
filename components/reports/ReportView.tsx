@@ -7,7 +7,7 @@ import { allQuestions, scoreAssessment } from "@/lib/assessment";
 import { expectedLosses, fixRois } from "@/lib/financial";
 import { assessCompliance } from "@/lib/compliance";
 import { isActive, useRegister } from "@/lib/register";
-import { company, riskLevel } from "@/lib/demo-data";
+import { riskLevel } from "@/lib/demo-data";
 import { useSavedData } from "@/lib/useSavedData";
 
 const money = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 });
@@ -76,7 +76,7 @@ export default function ReportView() {
   function downloadPdf() {
     // The browser uses the page title as the suggested PDF file name.
     const previous = document.title;
-    document.title = `RiskLens report - ${company.name} - ${today.toLocaleDateString("en-CA")}`;
+    document.title = `RiskLens report - ${profile.name} - ${today.toLocaleDateString("en-CA")}`;
     window.addEventListener("afterprint", () => (document.title = previous), { once: true });
     window.print();
   }
@@ -132,7 +132,7 @@ export default function ReportView() {
           </div>
           <p className="eyebrow mt-10">Cyber risk report</p>
           <h2 className="mt-2 font-display text-[2.75rem] leading-[1.02] font-bold tracking-[-0.035em] text-ink">
-            {company.name}
+            {profile.name}
           </h2>
           <p className="mt-3 text-sm text-muted">
             {profile.employees.toLocaleString("en-US")} employees · {compact.format(profile.annualRevenue)} revenue ·{" "}
@@ -156,7 +156,7 @@ export default function ReportView() {
             </div>
             <div className="mt-5 space-y-3 text-[14px] leading-relaxed">
               <p>
-                {company.name} scores <strong className="text-ink">{result.score}/100</strong>, which RiskLens rates as{" "}
+                {profile.name} scores <strong className="text-ink">{result.score}/100</strong>, which RiskLens rates as{" "}
                 <strong className="text-ink">{result.rating.toLowerCase()} risk</strong>. The weakest area is{" "}
                 {weakestDomain.name.toLowerCase()} at {weakestDomain.score}/100. Based on the current controls, expected
                 losses from cyber incidents are about <strong className="text-ink">{money.format(losses.total)}</strong>{" "}

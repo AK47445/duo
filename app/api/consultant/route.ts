@@ -1,4 +1,5 @@
 import Anthropic from "@anthropic-ai/sdk";
+import { connection } from "next/server";
 import { SYSTEM_PROMPT, builtInAnswer, type ConsultantContext } from "@/lib/consultant";
 
 type ChatMessage = { role: "user" | "assistant"; content: string };
@@ -79,6 +80,13 @@ function claudeStream(messages: ChatMessage[], context: ConsultantContext) {
       console.error("[consultant]", err);
     }
   });
+}
+
+/** Which engine answers questions. Never reveals the key itself. */
+export async function GET() {
+  // Read the environment at request time, not at build time.
+  await connection();
+  return Response.json({ mode: hasClaudeCredentials() ? "claude" : "builtin" });
 }
 
 export async function POST(request: Request) {
