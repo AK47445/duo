@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono, Bricolage_Grotesque, Instrument_Sans } from "next/font/google";
+import ConsultantProvider from "@/components/consultant/ConsultantProvider";
+import ConsultantWidget from "@/components/consultant/ConsultantWidget";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -33,7 +35,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} ${display.variable} ${body.variable} antialiased`}
     >
-      <body className="min-h-screen">{children}</body>
+      <body className="min-h-screen">
+        <ConsultantProvider>
+          {children}
+          <ConsultantWidget />
+        </ConsultantProvider>
+      </body>
     </html>
   );
 }

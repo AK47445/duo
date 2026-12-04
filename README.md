@@ -18,12 +18,26 @@ npm run dev
 
 Then open http://localhost:3000.
 
+## AI consultant (optional Claude API key)
+
+The AI consultant (chat button on every page) works without any setup in **built-in mode**, answering common questions from your own data.
+
+For open-ended answers powered by Claude, create a file named `.env.local` in the project folder:
+
+```
+ANTHROPIC_API_KEY=your-key-here
+```
+
+Get a key at https://console.anthropic.com, then restart `npm run dev`. `.env.local` is git-ignored, so the key is never committed. Each question costs a few cents.
+
 ## Roadmap
 
 - [x] **Phase 1 — Foundation:** dashboard, navigation, branding, reusable components
-- [ ] **Risk assessment engine:** questionnaire, weighted scoring, control mapping
-- [ ] **Financial risk analysis:** expected annual loss, mitigation cost, security ROI
-- [ ] **AI consultant:** risk explanations, remediation advice, executive summaries
+- [x] **Risk assessment engine:** questionnaire, weighted scoring, control mapping
+- [x] **Financial risk analysis:** expected annual loss, mitigation cost, security ROI
+- [x] **Risk register:** add, edit and track risks; import assessment gaps
+- [x] **AI consultant:** risk explanations, remediation advice, executive summaries
+- [ ] **Compliance tracker** and **PDF reports**
 - [ ] **Backend:** authentication, database (Supabase), saved assessments
 - [ ] **Deploy:** Vercel, documentation, public demo
 - [ ] **Sales demo:** guided walkthrough for a customer pitch
