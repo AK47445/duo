@@ -1,5 +1,6 @@
 "use client";
 
+import { withBase } from "@/lib/basePath";
 import { createContext, useCallback, useContext, useEffect, useRef, useState } from "react";
 import type { User } from "@supabase/supabase-js";
 import { getSupabase, supabaseConfigured } from "@/lib/supabase";
@@ -145,7 +146,7 @@ export default function AuthProvider({ children }: { children: React.ReactNode }
     sessionStorage.removeItem(APPLIED_KEY);
     // A full page load (not router.push) so no account data survives in memory.
     // eslint-disable-next-line @next/next/no-location-assign-relative-destination
-    window.location.assign("/");
+    window.location.assign(withBase("/"));
   }, [push]);
 
   return (

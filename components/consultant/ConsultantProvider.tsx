@@ -1,5 +1,6 @@
 "use client";
 
+import { withBase } from "@/lib/basePath";
 import { createContext, useCallback, useContext, useEffect, useRef, useState } from "react";
 import { demoAnswers } from "@/lib/assessment";
 import { buildContext } from "@/lib/consultant";
@@ -82,7 +83,7 @@ export default function ConsultantProvider({ children }: { children: React.React
         });
 
       try {
-        const res = await fetch("/api/consultant", {
+        const res = await fetch(withBase("/api/consultant"), {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ messages: history, context: currentContext() }),

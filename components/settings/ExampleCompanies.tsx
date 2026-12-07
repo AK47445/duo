@@ -1,5 +1,6 @@
 "use client";
 
+import { withBase } from "@/lib/basePath";
 import { useEffect, useRef, useState } from "react";
 import { Download, FileJson, Move } from "lucide-react";
 
@@ -70,7 +71,7 @@ export default function ExampleCompanies({
       e.preventDefault();
       const name = e.dataTransfer?.getData(DRAG_TYPE);
       if (name) {
-        const res = await fetch(`/examples/${name}`);
+        const res = await fetch(withBase(`/examples/${name}`));
         onLoadRef.current(await res.text(), name);
         return;
       }
@@ -90,7 +91,7 @@ export default function ExampleCompanies({
   }, []);
 
   async function load(file: string) {
-    const res = await fetch(`/examples/${file}`);
+    const res = await fetch(withBase(`/examples/${file}`));
     onLoad(await res.text(), file);
   }
 
@@ -106,7 +107,7 @@ export default function ExampleCompanies({
               e.dataTransfer.setData(DRAG_TYPE, ex.file);
               e.dataTransfer.setData("text/plain", ex.file);
               // Chrome and Edge: dragging the card to the desktop saves the file
-              e.dataTransfer.setData("DownloadURL", `application/json:${ex.file}:${location.origin}/examples/${ex.file}`);
+              e.dataTransfer.setData("DownloadURL", `application/json:${ex.file}:${location.origin}${withBase(`/examples/${ex.file}`)}`);
             }}
             className="group flex cursor-grab flex-col rounded-lg border border-dashed border-line-strong bg-surface p-4 transition-colors hover:border-solid hover:border-ink active:cursor-grabbing"
           >
@@ -123,7 +124,7 @@ export default function ExampleCompanies({
               <button onClick={() => load(ex.file)} className="font-medium text-ink underline underline-offset-2">
                 Load it
               </button>
-              <a href={`/examples/${ex.file}`} download className="inline-flex items-center gap-1 text-muted hover:text-ink">
+              <a href={withBase(`/examples/${ex.file}`)} download className="inline-flex items-center gap-1 text-muted hover:text-ink">
                 <Download className="h-3.5 w-3.5" /> Download
               </a>
               <span className="ml-auto hidden items-center gap-1 text-xs text-faint sm:inline-flex" aria-hidden>

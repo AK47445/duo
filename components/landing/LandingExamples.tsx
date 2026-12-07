@@ -1,5 +1,6 @@
 "use client";
 
+import { withBase } from "@/lib/basePath";
 import { useState } from "react";
 import ExampleCompanies from "@/components/settings/ExampleCompanies";
 import { loadWorkspaceFile } from "@/lib/workspaceFile";
@@ -17,7 +18,7 @@ export default function LandingExamples() {
           if (err) return setError(err);
           // A full page load, so the dashboard reads the newly saved data.
           // eslint-disable-next-line @next/next/no-location-assign-relative-destination
-          window.location.href = "/dashboard";
+          window.location.href = withBase("/dashboard");
         }}
       />
       {error && <p className="mt-3 text-sm text-red-700">Couldn&apos;t load it: {error}.</p>}

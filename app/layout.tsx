@@ -33,6 +33,8 @@ const description =
   "See where a business is exposed to cyber attacks, what it could cost each year, and which fixes are worth the money. Built by Manvir Saini and Ayan Khan.";
 
 export const metadata: Metadata = {
+  // Link previews point at the public address, ayank.org/breachmeter
+  metadataBase: new URL("https://ayank.org"),
   title: "Breachmeter — Cyber Risk Management",
   description,
   openGraph: { title: "Breachmeter", description, type: "website" },

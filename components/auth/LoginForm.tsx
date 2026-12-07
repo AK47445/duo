@@ -1,5 +1,6 @@
 "use client";
 
+import { withBase } from "@/lib/basePath";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
@@ -56,7 +57,7 @@ export default function LoginForm() {
     setBusy(true);
     setError(null);
     try {
-      const redirect = `${window.location.origin}/dashboard`;
+      const redirect = `${window.location.origin}${withBase("/dashboard")}`;
       if (mode === "signin") {
         const { error } = await db.auth.signInWithPassword({ email, password });
         if (error) throw error;
@@ -67,7 +68,7 @@ export default function LoginForm() {
         if (data.session) router.push("/dashboard");
         else setSent(`We sent a confirmation link to ${email}. Open it to finish creating your account.`);
       } else {
-        const { error } = await db.auth.resetPasswordForEmail(email, { redirectTo: `${window.location.origin}/settings` });
+        const { error } = await db.auth.resetPasswordForEmail(email, { redirectTo: `${window.location.origin}${withBase("/settings")}` });
         if (error) throw error;
         setSent(`If an account exists for ${email}, a reset link is on its way.`);
       }

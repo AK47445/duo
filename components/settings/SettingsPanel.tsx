@@ -1,5 +1,6 @@
 "use client";
 
+import { withBase } from "@/lib/basePath";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Check, Download, Upload } from "lucide-react";
 import { allQuestions, type Answers } from "@/lib/assessment";
@@ -86,7 +87,7 @@ export default function SettingsPanel() {
   useEffect(() => {
     // eslint-disable-next-line react-hooks/set-state-in-effect -- read localStorage once on mount
     refreshRows();
-    fetch("/api/consultant")
+    fetch(withBase("/api/consultant"))
       .then((r) => r.json())
       .then((d: { mode?: string }) => setEngine(d.mode === "claude" ? "claude" : "builtin"))
       .catch(() => setEngine("unknown"));
@@ -144,7 +145,7 @@ export default function SettingsPanel() {
     const isExample = examples.some((e) => e.file === fileName);
     // A full page load on purpose, so every page and provider re-reads the new data.
     // eslint-disable-next-line @next/next/no-location-assign-relative-destination
-    if (isExample) window.location.href = "/dashboard";
+    if (isExample) window.location.href = withBase("/dashboard");
     else window.location.reload();
   }
 

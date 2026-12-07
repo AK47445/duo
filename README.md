@@ -18,6 +18,12 @@ npm run dev
 
 Then open http://localhost:3000.
 
+## Where it lives
+
+The app is served at **https://ayank.org/breachmeter**. `next.config.ts` sets `basePath: "/breachmeter"` and ayank.org's `vercel.json` forwards that path to this Vercel project. The bare Vercel address redirects there too.
+
+`next/link`, `router.push`, `next/image` and metadata add the base path on their own. A plain `fetch()`, `<a href>` or `window.location` does not, so wrap those paths in `withBase()` from `lib/basePath.ts`. Run it locally at http://localhost:3000/breachmeter.
+
 ## How to use page and guided tour
 
 **How to use** in the sidebar explains every page in plain English. The dashboard offers first-time visitors a one-minute spotlight tour (also from **Take the tour**, or `/dashboard?tour=1`). Tour stops are elements with a `data-tour` attribute; the steps live in `components/tour/GuidedTour.tsx`.

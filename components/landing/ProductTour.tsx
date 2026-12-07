@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import Image, { type StaticImageData } from "next/image";
 import { useEffect, useState } from "react";
 import dashboard from "@/public/screens/dashboard.png";
@@ -79,9 +80,9 @@ export default function ProductTour() {
           </p>
           <h3 className="mt-3 font-display text-3xl font-bold tracking-[-0.03em]">{slide.label}</h3>
           <p className="mt-3 text-lg leading-relaxed text-ink/65">{slide.text}</p>
-          <a href={slide.path} className="mt-6 inline-flex border-b border-ink/30 pb-0.5 font-medium hover:border-ink">
+          <Link href={slide.path} className="mt-6 inline-flex border-b border-ink/30 pb-0.5 font-medium hover:border-ink">
             Open it live →
-          </a>
+          </Link>
         </div>
 
         {/* Browser frame */}
