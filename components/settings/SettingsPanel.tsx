@@ -14,6 +14,7 @@ import Link from "next/link";
 import { team } from "@/lib/team";
 import ExampleCompanies, { examples } from "./ExampleCompanies";
 import { loadWorkspaceFile } from "@/lib/workspaceFile";
+import { startPitch } from "@/lib/salesDemo";
 
 const numericFields: { key: NumericProfileKey; label: string; prefix?: string }[] = [
   { key: "annualRevenue", label: "Annual revenue", prefix: "$" },
@@ -225,6 +226,57 @@ export default function SettingsPanel() {
         </Section>
       </div>
 
+      {/* Companies */}
+      {auth.user && (
+        <Section title="Companies" text="Switch between the companies in your account, rename one, or add another.">
+          <ul className="divide-y divide-line border-y border-line text-sm">
+            {auth.workspaces.map((w) => {
+              const active = w.id === auth.activeWorkspaceId;
+              return (
+                <li key={w.id} className="flex flex-wrap items-center justify-between gap-2 py-3">
+                  <button
+                    onClick={() => !active && auth.switchWorkspace(w.id)}
+                    className={`flex items-center gap-2 text-left ${active ? "font-medium text-ink" : "text-muted hover:text-ink"}`}
+                  >
+                    {active && <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-600" aria-hidden />}
+                    {w.name}
+                  </button>
+                  <span className="flex items-center gap-4 text-xs">
+                    <button
+                      onClick={() => {
+                        const name = window.prompt("Rename company", w.name);
+                        if (name && name.trim()) auth.renameCompany(w.id, name);
+                      }}
+                      className="text-ink underline-offset-2 hover:underline"
+                    >
+                      Rename
+                    </button>
+                    <button
+                      onClick={() => {
+                        if (window.confirm(`Delete "${w.name}"? This can't be undone.`)) auth.deleteCompany(w.id);
+                      }}
+                      disabled={auth.workspaces.length <= 1}
+                      className="text-accent hover:underline disabled:cursor-default disabled:text-faint disabled:no-underline"
+                    >
+                      Delete
+                    </button>
+                  </span>
+                </li>
+              );
+            })}
+          </ul>
+          <button
+            onClick={() => {
+              const name = window.prompt("New company name");
+              if (name && name.trim()) auth.createCompany(name);
+            }}
+            className="mt-4 rounded-md border border-line-strong bg-surface px-3.5 py-2 text-sm text-ink hover:border-ink"
+          >
+            Add company
+          </button>
+        </Section>
+      )}
+
       {/* Company */}
       <Section title="Company" text="Used across the dashboard, the financial model, reports and the AI consultant.">
         <form onSubmit={saveProfile} className="space-y-4">
@@ -375,6 +427,22 @@ export default function SettingsPanel() {
           </p>
         </Section>
       </div>
+
+      {/* Sales demo */}
+      <Section
+        title="Sales demo"
+        text="A scripted walkthrough for pitching Breachmeter to a prospect: loads a sample company, then narrates a handful of stops across the dashboard, financial model, register, compliance and reports."
+      >
+        <button
+          onClick={() => {
+            if (window.confirm("Start the pitch demo? It replaces the data in this browser for the demo, then puts it back when you end it."))
+              startPitch();
+          }}
+          className="rounded-md border border-line-strong bg-surface px-3.5 py-2 text-sm text-ink hover:border-ink"
+        >
+          Start pitch demo
+        </button>
+      </Section>
 
       {/* Danger zone */}
       <section className="rounded-lg border border-accent/30 bg-surface p-6">

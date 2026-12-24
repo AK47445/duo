@@ -67,6 +67,25 @@ Both values are meant to be public. Never put the `service_role` / secret key in
 
 On first sign-in, a new account takes the browser's current data; an existing account's data replaces the browser's. Signing out removes the data from that browser.
 
+### Multiple companies per account
+
+Signed-in accounts can hold more than one company — useful for a consultant or MSP tracking several clients. Settings → **Companies** lists them, with switch, rename, add and delete. The first sign-in after upgrading an existing account copies its old single workspace in as the first company; after that, each company is its own row in `company_workspaces` (see `supabase/schema.sql`), and this browser remembers which one was open last.
+
+### Sales demo (pitch mode)
+
+Settings → **Sales demo** → **Start pitch demo** loads a sample company and walks through the dashboard, financial model, register, compliance and reports with talking points for a live customer pitch, then puts this browser's own data back when you end it. The script lives in `lib/salesDemo.ts`; the on-screen controller is `components/tour/SalesDemoTour.tsx`.
+
+### Score alerts (optional email)
+
+A Supabase Edge Function, `supabase/functions/weekly-score-alert`, emails an account when a company's score drops by 5 points or more week over week. It needs:
+
+1. The function deployed: `supabase functions deploy weekly-score-alert`.
+2. A free [Resend](https://resend.com) account and a verified sender address.
+3. Two function secrets set (Supabase dashboard → Edge Functions → weekly-score-alert → Secrets): `RESEND_API_KEY` and `ALERT_FROM_EMAIL`.
+4. A weekly schedule — the `cron.schedule(...)` snippet at the bottom of `supabase/schema.sql` (needs the `pg_cron` and `pg_net` extensions, turned on under Database → Extensions).
+
+Without those set, the app and its score history work exactly as before; the function just has nothing to send from.
+
 ## Roadmap
 
 - [x] **Phase 1 — Foundation:** dashboard, navigation, branding, reusable components
@@ -78,4 +97,6 @@ On first sign-in, a new account takes the browser's current data; an existing ac
 - [x] **PDF reports:** printable board report (score, exposure, fixes, register, compliance) saved via the browser's Save as PDF
 - [x] **Backend:** email sign-in and cloud sync of saved data (Supabase), with demo mode when not configured
 - [ ] **Deploy:** Vercel, documentation, public demo
-- [ ] **Sales demo:** guided walkthrough for a customer pitch
+- [x] **Sales demo:** guided walkthrough for a customer pitch
+- [x] **Multi-company accounts:** several companies per login, for a consultant or MSP
+- [x] **Score alerts:** weekly email on a meaningful score drop
