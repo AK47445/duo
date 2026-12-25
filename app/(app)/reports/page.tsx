@@ -1,4 +1,5 @@
 import ReportView from "@/components/reports/ReportView";
+import CompanyComparison from "@/components/reports/CompanyComparison";
 
 export default function ReportsPage() {
   return (
@@ -10,6 +11,7 @@ export default function ReportsPage() {
           Choose the sections, then download it as a PDF.
         </p>
       </header>
+      <CompanyComparison />
       <ReportView />
     </div>
   );
