@@ -228,7 +228,7 @@ export default function SettingsPanel() {
 
       {/* Companies */}
       {auth.user && (
-        <Section title="Companies" text="Switch between the companies in your account, rename one, or add another.">
+        <Section title="Companies" text="Pick one from the sidebar to switch instantly. Rename, add or delete a company here.">
           <ul className="divide-y divide-line border-y border-line text-sm">
             {auth.workspaces.map((w) => {
               const active = w.id === auth.activeWorkspaceId;

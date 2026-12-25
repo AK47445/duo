@@ -74,7 +74,7 @@ export default function AccountChip({ collapsed }: { collapsed: boolean }) {
       </span>
       {!collapsed && (
         <span className="min-w-0 leading-tight">
-          <span className="block truncate text-ink">{company ?? email}</span>
+          <span className="block truncate text-ink">{email}</span>
           <span className="block text-[11px] text-faint">{label[status]}</span>
         </span>
       )}

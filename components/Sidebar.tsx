@@ -21,6 +21,7 @@ import {
 } from "lucide-react";
 import { navItems } from "@/lib/demo-data";
 import AccountChip from "@/components/auth/AccountChip";
+import CompanySwitcher from "@/components/auth/CompanySwitcher";
 import ThemeToggle from "@/components/theme/ThemeToggle";
 
 const icons = [
@@ -117,6 +118,7 @@ export default function Sidebar() {
               </button>
             </div>
             <p className="eyebrow px-5 pt-6 pb-1">Workspace</p>
+            <CompanySwitcher collapsed={false} />
             <nav className="flex-1 space-y-0.5 overflow-y-auto px-3 py-2">
               <NavLinks pathname={pathname} collapsed={false} />
             </nav>
@@ -138,6 +140,7 @@ export default function Sidebar() {
         </Link>
 
         {!collapsed && <p className="eyebrow px-5 pt-6 pb-1">Workspace</p>}
+        <CompanySwitcher collapsed={collapsed} />
         <nav data-tour="nav" className="flex-1 space-y-0.5 overflow-y-auto px-3 py-2">
           <NavLinks pathname={pathname} collapsed={collapsed} />
         </nav>
